@@ -30,25 +30,25 @@ Details: [SAMPLE-REPORT.md](SAMPLE-REPORT.md).
 
 ## Installer en 30 s
 
-Replace `<owner>` with the GitHub account that hosts this repo. Pick one of the 3 ways.
+Pick one of the 3 ways. Repo: [github.com/Hashimi01/greenskill](https://github.com/Hashimi01/greenskill) · report online: [hashimi01.github.io/greenskill/report/](https://hashimi01.github.io/greenskill/report/).
 
 **1. Claude Code plugin (recommended).** In Claude Code:
 ```
-/plugin install greenskill --marketplace <owner>/greenskill
+/plugin install greenskill --marketplace Hashimi01/greenskill
 ```
-On Claude Code older than 2.1.275, use 2 lines instead: `/plugin marketplace add <owner>/greenskill` then `/plugin install greenskill@greenskill`. From a terminal: `claude plugin marketplace add <owner>/greenskill && claude plugin install greenskill@greenskill`.
+On Claude Code older than 2.1.275, use 2 lines instead: `/plugin marketplace add Hashimi01/greenskill` then `/plugin install greenskill@greenskill`. From a terminal: `claude plugin marketplace add Hashimi01/greenskill && claude plugin install greenskill@greenskill`.
 
 **2. Copy the skill into your project.** Only the skill folder, no plugin:
 ```bash
-npx degit <owner>/greenskill/skills/greenskill-analyser .claude/skills/greenskill-analyser
+npx degit Hashimi01/greenskill/skills/greenskill-analyser .claude/skills/greenskill-analyser
 ```
 Without npx (bash):
 ```bash
-git clone -q --depth 1 https://github.com/<owner>/greenskill .gs-tmp && mkdir -p .claude/skills && cp -r .gs-tmp/skills/greenskill-analyser .claude/skills/ && rm -rf .gs-tmp
+git clone -q --depth 1 https://github.com/Hashimi01/greenskill .gs-tmp && mkdir -p .claude/skills && cp -r .gs-tmp/skills/greenskill-analyser .claude/skills/ && rm -rf .gs-tmp
 ```
 Without npx (PowerShell):
 ```powershell
-git clone -q --depth 1 https://github.com/<owner>/greenskill .gs-tmp; New-Item -ItemType Directory -Force .claude\skills | Out-Null; Copy-Item -Recurse .gs-tmp\skills\greenskill-analyser .claude\skills\; Remove-Item -Recurse -Force .gs-tmp
+git clone -q --depth 1 https://github.com/Hashimi01/greenskill .gs-tmp; New-Item -ItemType Directory -Force .claude\skills | Out-Null; Copy-Item -Recurse .gs-tmp\skills\greenskill-analyser .claude\skills\; Remove-Item -Recurse -Force .gs-tmp
 ```
 
 **3. ZIP (offline).** Unzip `greenskill-skill.zip` (14 KB) and copy `greenskill-analyser/` into `.claude/skills/` (this project) or `~/.claude/skills/` (all your projects). The ZIP is built with `npm run pack` → `dist/greenskill-skill.zip`.

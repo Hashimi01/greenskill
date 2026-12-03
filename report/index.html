@@ -133,6 +133,8 @@ figure.grid .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1
 .way pre{font:14px/1.5 var(--mono);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
 .way .p{color:var(--lime)}.way .d{color:var(--faint)}
 
+.head p a{color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime-dim)}
+
 footer{border-top:1px solid var(--line);padding:36px 0 56px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -257,10 +259,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </section>
 <section id="install">
   <div class="wrap">
-    <div class="head rise"><h2>Installer</h2><p>30 s, one line. Replace <span class="mono">&lt;owner&gt;</span> with the GitHub account that hosts the repo.</p></div>
+    <div class="head rise"><h2>Installer</h2><p>30 s, one line. Repo: <a class="mono" href="https://github.com/Hashimi01/greenskill#installer-en-30-s">github.com/Hashimi01/greenskill</a></p></div>
     <div class="inst rise">
-      <div class="way"><span class="cap">[ 1 · Claude Code plugin · recommended ]</span><pre><span class="p">/</span>plugin install greenskill --marketplace &lt;owner&gt;/greenskill</pre></div>
-      <div class="way"><span class="cap">[ 2 · copy the skill into the project ]</span><pre><span class="p">$</span> npx degit &lt;owner&gt;/greenskill/skills/greenskill-analyser .claude/skills/greenskill-analyser</pre></div>
+      <div class="way"><span class="cap">[ 1 · Claude Code plugin · recommended ]</span><pre><span class="p">/</span>plugin install greenskill --marketplace Hashimi01/greenskill</pre></div>
+      <div class="way"><span class="cap">[ 2 · copy the skill into the project ]</span><pre><span class="p">$</span> npx degit Hashimi01/greenskill/skills/greenskill-analyser .claude/skills/greenskill-analyser</pre></div>
       <div class="way"><span class="cap">[ 3 · offline ZIP · 14 KB ]</span><pre>greenskill-skill.zip <span class="d">→</span> .claude/skills/greenskill-analyser/</pre></div>
     </div>
   </div>
