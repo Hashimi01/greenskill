@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-03T23:04:11.724Z",
+  "app": "D:\\SIDATY\\nuitdelinfo\\maurinight\\greenskill\\.snap-6t9w3x\\app",
+  "bundle": {
+    "js": {
+      "files": 15,
+      "raw": 622367,
+      "gzip": 194925
+    },
+    "css": {
+      "files": 3,
+      "raw": 20686,
+      "gzip": 6255
+    },
+    "publicImages": {
+      "files": 1,
+      "raw": 11891
+    }
+  },
+  "web": {
+    "/": {
+      "requests": 14,
+      "bytes": 251554,
+      "loadMs": 318,
+      "lcp": 228,
+      "dcl": 95,
+      "load": 309,
+      "domNodes": 151
+    },
+    "/salles/sante": {
+      "requests": 13,
+      "bytes": 246253,
+      "loadMs": 286,
+      "lcp": 192,
+      "dcl": 80,
+      "load": 279,
+      "domNodes": 89
+    },
+    "/visite/vaccin-hpv": {
+      "requests": 16,
+      "bytes": 254418,
+      "loadMs": 305,
+      "lcp": 216,
+      "dcl": 97,
+      "load": 297,
+      "domNodes": 98
+    },
+    "/copilote": {
+      "requests": 13,
+      "bytes": 246679,
+      "loadMs": 372,
+      "lcp": 276,
+      "dcl": 110,
+      "load": 362,
+      "domNodes": 105
+    }
+  }
+}

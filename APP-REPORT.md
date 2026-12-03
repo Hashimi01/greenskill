@@ -138,6 +138,18 @@ Left to the guide's owner (not measured, so not claimed):
 - a lighter model than Opus for 2–3 sentence answers, since it changes answer quality;
 - a shared cache if the app runs on several serverless instances.
 
+### Page weight (measured at `f77ff32`, no fix needed)
+Production build of a `git archive` snapshot, `next start`, headless Chromium at 390 px with a cold cache ([proofs/maurinight/pages-f77ff32.json](proofs/maurinight/pages-f77ff32.json)):
+
+| Page | Requests | Transferred | LCP |
+|---|---|---|---|
+| `/` | 14 | 245.7 KB | 228 ms |
+| `/salles/sante` | 13 | 240.5 KB | 192 ms |
+| `/visite/vaccin-hpv` | 16 | 248.5 KB | 216 ms |
+| `/copilote` | 13 | 240.9 KB | 276 ms |
+
+The whole bundle: 15 JS files at 190.4 KB gzip, 3 CSS files at 6.1 KB gzip, 1 image (11.6 KB). Every page is under 250 KB and paints in under 0.3 s, measured locally, so the network is not counted. Nothing here is worth a change: the cost of the museum is the AI guide above, not the pages. Re-run: `node proofs/maurinight/bench-pages.mjs ../app f77ff32` (under the heavy-job lock). The snapshot sets `turbopack.root` so it can use the app's `node_modules`; this changes file resolution only.
+
 ### Scanner on the museum
 9 findings: 4 high, 5 low. None of them is a runtime cost:
 
@@ -155,7 +167,7 @@ Left to the guide's owner (not measured, so not claimed):
 | `inline-object-prop`: `TourNav.tsx:47` `style={{ transform: scaleX(...) }}` | The value changes on every step: it can't be hoisted, and the animation uses `transform`, which is the right choice |
 
 The scan also produced a false positive on `SiteHeader`'s `useEffect` (it does have `[]`). It is fixed in the scanner and covered by a test.
-The bundle, request and LCP measurements of maurinight run after cb's `next build` (machine-wide heavy-job lock).
+The bundle, request and LCP measurements are in the Musée 2046 section above («Page weight»).
 
 ## Re-run
 ```bash

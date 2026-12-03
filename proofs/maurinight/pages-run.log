@@ -1,0 +1,9 @@
+building f77ff32 in D:\SIDATY\nuitdelinfo\maurinight\greenskill\.snap-6t9w3x\app …
+JS   15 files  607.8 KB raw  190.4 KB gzip
+CSS  3 files  20.2 KB raw  6.1 KB gzip
+IMG  1 files  11.6 KB in public/
+/  14 req  245.7 KB  load 309 ms  LCP 228 ms  DOM 151
+/salles/sante  13 req  240.5 KB  load 279 ms  LCP 192 ms  DOM 89
+/visite/vaccin-hpv  16 req  248.5 KB  load 297 ms  LCP 216 ms  DOM 98
+/copilote  13 req  240.9 KB  load 362 ms  LCP 276 ms  DOM 105
+wrote proofs/maurinight/pages-f77ff32.json
