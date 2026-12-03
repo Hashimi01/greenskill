@@ -11,7 +11,7 @@ It is triggered by `/greenskill-analyser` or by a sentence such as **«réduis l
 ```bash
 cd greenskill
 npm i && npx playwright install chromium-headless-shell   # first time only
-npm run demo                                               # about 45 s
+npm run demo                                               # about 45 s (75 s the first time: it generates the sample images)
 ```
 
 You get three short tables:
@@ -46,6 +46,8 @@ In Claude Code, type `/greenskill-analyser src` or write «réduis la consommati
 | `sample/` | Deliberately wasteful script and web page (`before/`), their fixed versions (`after/`), and `demo.mjs` that measures both |
 | [SAMPLE-REPORT.md](SAMPLE-REPORT.md) | Measured report on the sample |
 | [APP-REPORT.md](APP-REPORT.md) | Read-only run on the national project: grandline (N+1 21 → 2 queries, −71 % transfer) and maurinight |
-| `proofs/` | Benchmarks behind APP-REPORT (read-only, temporary database) |
+| `proofs/` | Benchmarks behind APP-REPORT (read-only, temporary database) + real demo output, incl. from a clean clone |
+| `video/greenskill-demo.webm` | 15 s demo video for the submission |
+| [GATE.md](GATE.md) | Quality checklist, each box with its proof |
 
 `scan.mjs` needs nothing. Only `measure` and `optimize-images` need `playwright` and `sharp`.

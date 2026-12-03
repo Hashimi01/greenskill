@@ -1,0 +1,24 @@
+GreenSkill demo: deliberately wasteful code, fixed by the skill, measured.
+1) Scanner: findings before and after the fix
+   before      3 files, 19 findings: 6 high, 9 medium, 4 low.
+   after       4 files, 0 findings: 0 high, 0 medium, 0 low.
+   web/before  9 files, 15 findings: 9 high, 5 medium, 1 low.
+   web/after   17 files, 0 findings: 0 high, 0 medium, 0 low.
+2) Script that builds the museum tour (40 exhibits, local API with 30 ms latency)
+   Measure (avg of 3 runs, 40 exhibits)    Before     After   Saved
+   ────────────────────────────────────   ───────   ───────   ─────
+   HTTP requests                               80         2    98 %
+   Data transferred                       81.5 KB   80.7 KB     1 %
+   Wall time                              3714 ms     95 ms    97 %
+   File reads                                  40         0   100 %
+   Output identical before and after: checked with deepStrictEqual.
+3) Gallery web page in headless Chromium (390 px, cold cache, 3 s window)
+   Measure                                         Before      After   Saved
+   ─────────────────────────────────────────   ──────────   ────────   ─────
+   Images in public/                           35548.1 KB   429.1 KB    99 %
+   / requests (window)                                 23         11    52 %
+   / transferred (window)                      35555.5 KB   227.1 KB    99 %
+   / LCP                                           404 ms     140 ms    65 %
+   CO2e per visit of these pages (estimate*)      5.396 g    0.034 g    99 %
+   *Estimate, not a measurement: bytes × Sustainable Web Design v4 (CO2.js, ~148 g CO2e/GB).
+Details: SAMPLE-REPORT.md

@@ -7,6 +7,7 @@
     "test": "node --test test/greenskill.test.mjs",
     "scan": "node skills/greenskill-analyser/scripts/scan.mjs",
     "demo": "node sample/demo.mjs",
+    "record": "node sample/record-demo.mjs proofs/demo-output.txt",
     "measure": "node skills/greenskill-analyser/scripts/measure.mjs"
   },
   "devDependencies": {

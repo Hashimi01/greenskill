@@ -42,7 +42,7 @@ deepStrictEqual(after.result, before.result); // same output, or the fix is wron
 
 const row = (name, b, a, unit, digits = 0) => {
   const gain = b === 0 ? "-" : `${Math.round((1 - a / b) * 100)} %`;
-  return `| ${name} | ${b.toFixed(digits)} ${unit} | ${a.toFixed(digits)} ${unit} | **-${gain}** |`;
+  return `| ${name} | ${b.toFixed(digits)} ${unit} | ${a.toFixed(digits)} ${unit} | **${gain}** |`;
 };
 console.log([
   "| Measure (avg of 3 runs, 40 exhibits) | Before | After | Saved |",

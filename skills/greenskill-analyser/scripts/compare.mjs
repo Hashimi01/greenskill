@@ -36,4 +36,4 @@ if (co2 && pages.length) {
 }
 console.log("| Measure | Before | After | Saved |\n|---|---|---|---|");
 for (const [k, x, y, f] of rows.filter(([, x, y]) => x || y)) console.log(`| ${k} | ${f(x)} | ${f(y)} | **${pct(x, y)}** |`);
-if (co2 && pages.length) console.log("\n*Estimate: bytes transferred × Sustainable Web Design v4 factor (CO2.js, global grid, about 148 g CO2e/GB). It is not a measurement.");
+if (co2 && pages.length) console.log("\n*Estimate, not a measurement: bytes × Sustainable Web Design v4 (CO2.js, ~148 g CO2e/GB).");
