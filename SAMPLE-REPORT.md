@@ -24,6 +24,9 @@ The output is checked with `deepStrictEqual` on every run. Data transferred bare
 | Requests in the first 3 s | 23 | 11 | **52 %** |
 | LCP | 508 ms | 128 ms | **75 %** |
 | Scanner findings | 15 (9 high) | 0 | **100 %** |
+| CO2e per visit (estimate*) | 5.40 g | 0.03 g | **99 %** |
+
+*Estimate, not a measurement: bytes transferred × the Sustainable Web Design v4 factor (CO2.js, global grid, about 148 g CO2e/GB). For 10 000 visits that is 54 kg → 0.3 kg CO2e.
 
 Measured on a local server: on a mobile network, 35 MB takes over 30 s to download, so the real gap is far larger. The images are synthetic but detailed (600 shapes + grain each), so their compression figures are realistic.
 

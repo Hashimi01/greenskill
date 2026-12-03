@@ -25,5 +25,15 @@ for (const p of Object.keys(b.web)) {
   rows.push([`${p} transferred (window)`, b.web[p].bytes, a.web[p].bytes, kb]);
   rows.push([`${p} LCP`, b.web[p].lcp, a.web[p].lcp, (n) => `${n} ms`]);
 }
+// ESTIMATE, not a measurement: CO2 per visit from bytes transferred, Sustainable Web Design model v4 via CO2.js
+// (@tgwf/co2, global average grid: about 148 g CO2e per GB). Skipped if CO2.js is not installed.
+let co2 = null;
+try { const { co2: C } = await import("@tgwf/co2"); co2 = new C({ model: "swd", version: 4 }); } catch {}
+const pages = Object.keys(b.web).filter((p) => typeof b.web[p] === "object" && a.web[p]);
+if (co2 && pages.length) {
+  const sum = (r) => pages.reduce((s, p) => s + r.web[p].bytes, 0);
+  rows.push(["CO2e per visit of these pages (estimate*)", co2.perByte(sum(b)), co2.perByte(sum(a)), (g) => `${g.toFixed(3)} g`]);
+}
 console.log("| Measure | Before | After | Saved |\n|---|---|---|---|");
 for (const [k, x, y, f] of rows.filter(([, x, y]) => x || y)) console.log(`| ${k} | ${f(x)} | ${f(y)} | **${pct(x, y)}** |`);
+if (co2 && pages.length) console.log("\n*Estimate: bytes transferred × Sustainable Web Design v4 factor (CO2.js, global grid, about 148 g CO2e/GB). It is not a measurement.");

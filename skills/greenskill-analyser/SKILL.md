@@ -65,4 +65,4 @@ Write `GREENSKILL-REPORT.md` (or reply with it), in this shape:
 4. **Not fixed and why** (false positives, out of scope, needs an owner's decision).
 5. **How to re-run** the measurement (exact commands).
 
-Be honest: if a fix saves nothing measurable, say so and revert it. Approximate energy only if asked, and label it an estimate (for example with the CO2.js «Sustainable Web Design» model: bytes transferred × its kWh/GB factor).
+Be honest: if a fix saves nothing measurable, say so and revert it. `compare.mjs` adds a CO2e-per-visit row when CO2.js (`@tgwf/co2`) is installed. Always present it as an estimate (bytes transferred × the Sustainable Web Design v4 factor), never as a measurement.
