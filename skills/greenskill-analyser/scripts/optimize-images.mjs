@@ -2,13 +2,16 @@
 // Converts heavy images to AVIF + WebP at a max display width. Writes NEXT TO a target folder, never over originals.
 // Usage: node scripts/optimize-images.mjs <srcDir> <outDir> [--width 1200]
 import sharp from "sharp";
-import { readdirSync, statSync, mkdirSync } from "node:fs";
+import { readdirSync, statSync, mkdirSync, existsSync } from "node:fs";
 import { join, relative, dirname, parse } from "node:path";
 
 const [src, out] = process.argv.slice(2);
 const wi = process.argv.indexOf("--width");
 const WIDTH = wi > 0 ? Number(process.argv[wi + 1]) : 1200;
-if (!src || !out) { console.error("usage: optimize-images.mjs <srcDir> <outDir> [--width 1200]"); process.exit(1); }
+const fail = (what, fix) => { console.error(`greenskill: ${what}
+  fix: ${fix}`); process.exit(1); };
+if (!src || !out) fail("missing folders", "node optimize-images.mjs <images folder> <output folder> [--width 1200]");
+if (!existsSync(src)) fail(`folder not found: ${src}`, "pass the folder that holds the images, e.g. ./public");
 
 const walk = (d, a = []) => { for (const n of readdirSync(d)) { const p = join(d, n); statSync(p).isDirectory() ? walk(p, a) : a.push(p); } return a; };
 let before = 0, after = 0;

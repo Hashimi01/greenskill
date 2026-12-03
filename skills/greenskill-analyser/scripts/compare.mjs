@@ -1,8 +1,16 @@
 #!/usr/bin/env node
 // Turns two measure.mjs JSON files into a before/after markdown table.
 // Usage: node scripts/compare.mjs before.json after.json
-import { readFileSync } from "node:fs";
-const [b, a] = process.argv.slice(2).map((f) => JSON.parse(readFileSync(f, "utf8")));
+import { readFileSync, existsSync } from "node:fs";
+const files = process.argv.slice(2);
+const fail = (what, fix) => { console.error(`greenskill: ${what}
+  fix: ${fix}`); process.exit(1); };
+if (files.length !== 2) fail("expected 2 files", "node compare.mjs before.json after.json (both written by measure.mjs --out)");
+const [b, a] = files.map((f) => {
+  if (!existsSync(f)) fail(`file not found: ${f}`, "create it with node measure.mjs ... --out " + f);
+  try { const j = JSON.parse(readFileSync(f, "utf8")); if (!j.bundle) throw 0; return j; }
+  catch { fail(`${f} is not a measure.mjs result`, "re-create it with node measure.mjs ... --out " + f); }
+});
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 const pct = (x, y) => (x ? `${Math.round((1 - y / x) * 100)} %` : "-");
 const rows = [

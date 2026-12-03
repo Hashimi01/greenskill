@@ -4,6 +4,7 @@
   "type": "module",
   "description": "GreenSkill: an AI skill that finds and fixes resource-hungry code, with measured before/after.",
   "scripts": {
+    "test": "node --test test/greenskill.test.mjs",
     "scan": "node skills/greenskill-analyser/scripts/scan.mjs",
     "demo": "node sample/demo.mjs",
     "measure": "node skills/greenskill-analyser/scripts/measure.mjs"

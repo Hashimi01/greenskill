@@ -15,6 +15,14 @@ const out = arg("--out", null);
 const RUNS = Number(arg("--runs", "3"));
 const WINDOW_MS = Number(arg("--window", "5000"));
 
+const fail = (what, fix) => { console.error(`greenskill: ${what}
+  fix: ${fix}`); process.exit(1); };
+if (!existsSync(app)) fail(`app folder not found: ${app}`, "pass --app <path to the project>");
+if (url) {
+  try { await fetch(url, { signal: AbortSignal.timeout(5000) }); }
+  catch { fail(`nothing answers at ${url}`, "start the app first (npm run build && npm start), then pass its address with --url"); }
+}
+
 function walk(d, acc = []) {
   if (!existsSync(d)) return acc;
   for (const n of readdirSync(d)) { const p = join(d, n); statSync(p).isDirectory() ? walk(p, acc) : acc.push(p); }
@@ -34,8 +42,10 @@ function bundle() {
 
 async function web() {
   let chromium;
-  try { ({ chromium } = await import("playwright")); } catch { return { skipped: "playwright not installed (npm i in greenskill/)" }; }
-  const browser = await chromium.launch();
+  try { ({ chromium } = await import("playwright")); } catch { fail("playwright is not installed", "run npm i in the greenskill folder"); }
+  let browser;
+  try { browser = await chromium.launch(); }
+  catch { fail("headless Chromium is not installed", "run npx playwright install chromium-headless-shell"); }
   const result = {};
   for (const path of pages) {
     const runs = [];
@@ -69,6 +79,9 @@ async function web() {
   return result;
 }
 
+const isNext = ["next.config.ts", "next.config.js", "next.config.mjs"].some((f) => existsSync(join(app, f)));
+if (isNext && !existsSync(join(app, ".next", "static")))
+  console.error("greenskill: no Next.js build found, bundle size will read 0\n  fix: run npm run build in the app first");
 const report = { date: new Date().toISOString(), app, bundle: bundle(), web: url ? await web() : { skipped: "no --url" } };
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 console.log(`JS   ${report.bundle.js.files} files  ${kb(report.bundle.js.raw)} raw  ${kb(report.bundle.js.gzip)} gzip`);

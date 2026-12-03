@@ -2,7 +2,7 @@
 // GreenSkill scanner: static, zero-dependency detection of resource-hungry code.
 // Usage: node scan.mjs <dir> [--json] [--out report.md]
 // It only reads files. Fixes are proposed by the skill (SKILL.md), never written here.
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 
 const args = process.argv.slice(2);
@@ -16,6 +16,11 @@ const IMG = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".avif", 
 const SKIP = new Set(["node_modules", ".next", ".git", "dist", "build", "out", ".vercel", "coverage", ".turbo"]);
 const IMG_LIMIT = 200 * 1024; // 200 KB
 const SVG_LIMIT = 50 * 1024;
+
+const fail = (what, fix) => { console.error(`greenskill: ${what}
+  fix: ${fix}`); process.exit(1); };
+if (!existsSync(root) || !statSync(root).isDirectory())
+  fail(`folder not found: ${root}`, "pass the folder to analyse, e.g. node scan.mjs ./src");
 
 const findings = [];
 const seen = new Set();
