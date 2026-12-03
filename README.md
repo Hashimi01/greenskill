@@ -6,6 +6,10 @@ An AI skill that finds the code that wastes resources (network calls in loops, N
 
 It is triggered by `/greenskill-analyser` or by a sentence such as **«réduis la consommation de la galerie»**.
 
+**One-page report:** open [report/index.html](report/index.html) in a browser (one 19 KB file, works offline).
+
+[![GreenSkill report: −99 % bytes per visit, 35.5 MB → 227 KB](report/shots/report-1440-fold.png)](report/index.html)
+
 ## Try it in 1 minute
 
 ```bash
