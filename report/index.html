@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenSkill · report</title>
+<meta name="description" content="GreenSkill: resource-hungry code found, fixed and measured.">
+<style>
+:root{
+  --bg:#0c0d0a; --bg2:#121410; --line:#26281f; --line2:#34372b;
+  --text:#ece8df; --dim:#8b877b; --faint:#5a584f;
+  --lime:#c8f542; --lime-dim:rgba(200,245,66,.14);
+  --mono:"Cascadia Mono","JetBrains Mono","SF Mono",ui-monospace,Consolas,monospace;
+  --sans:"Segoe UI Variable Text","Segoe UI Variable","Inter",system-ui,-apple-system,sans-serif;
+  --r:14px; --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+body{font:16px/1.55 var(--sans);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,rgba(200,245,66,.07),transparent 60%),
+    radial-gradient(circle at 1px 1px,rgba(236,232,223,.06) 1px,transparent 1.5px) 0 0/24px 24px,
+    var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(12,13,10,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;transition:box-shadow .25s,border-color .25s}
+header.scrolled{border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--mono);letter-spacing:.02em;min-width:0}
+.brand svg{flex:none}
+.brand small{color:var(--dim);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggle{display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--line2);color:var(--dim);
+  border-radius:999px;padding:6px 12px 6px 8px;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;flex:none}
+.toggle:hover{color:var(--text);border-color:var(--faint)}
+.toggle .sw{width:28px;height:16px;border-radius:999px;background:var(--line2);position:relative;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:12px;height:12px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.toggle[aria-pressed=true] .sw{background:var(--lime-dim)}
+.toggle[aria-pressed=true] .sw::after{transform:translateX(12px);background:var(--lime)}
+
+/* shared */
+.cap{font:12px/1.4 var(--mono);color:var(--dim);letter-spacing:.04em}
+.kicker{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+section{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.head h2{font:600 clamp(22px,2.6vw,30px)/1.2 var(--mono);letter-spacing:-.01em}
+.head p{color:var(--dim);min-width:0}
+.after{color:var(--lime)}
+.before{color:var(--dim)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,96px)}
+.hero h1{font:600 clamp(80px,13vw,188px)/.9 var(--mono);letter-spacing:-.06em;margin:22px 0 22px}
+.hero h1 .after{display:inline-block}
+.hero h1 .u{font-size:.48em;letter-spacing:0;margin-inline-start:.08em;vertical-align:.95em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--text);max-width:30ch}
+.lede b{font:600 1em var(--mono)}
+.sub{color:var(--dim);margin-top:14px;max-width:44ch}
+.cmd{margin-top:28px;display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;font:14px var(--mono);background:rgba(18,20,16,.7)}
+.cmd span{color:var(--lime)}
+figure.grid{border:1px solid var(--line2);border-radius:var(--r);background:rgba(18,20,16,.6);padding:18px}
+figure.grid .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px}
+.cells{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.cells i{aspect-ratio:1;border-radius:3px;background:#3a3c33;transition:opacity .5s,transform .5s,background .5s}
+.cells i.off{opacity:.3;transform:scale(.55)}
+.cells i.on{background:var(--lime);box-shadow:0 0 18px rgba(200,245,66,.55);opacity:1;transform:none}
+.legend{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:2px;background:#3a3c33}
+.legend .l i{background:var(--lime)}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.stat{padding:clamp(22px,3vw,36px);min-width:0}
+.stat+.stat{border-inline-start:1px solid var(--line2)}
+.stat .was{font:14px var(--mono);color:var(--dim);margin-bottom:10px}
+.stat .n{font:600 clamp(40px,4.6vw,64px)/1 var(--mono);letter-spacing:-.04em}
+.stat p{margin-top:14px;color:var(--dim)}
+.stat .cap{margin-top:18px;display:block}
+
+/* bars */
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 74px;gap:clamp(14px,3vw,40px);align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:first-child{border-top:1px solid var(--line)}
+.row .what{min-width:0}
+.row .what b{display:block;font-weight:600}
+.row .what span{font:13px var(--mono);color:var(--dim)}
+.bars{display:flex;flex-direction:column;gap:7px;min-width:0}
+.b{display:flex;align-items:center;gap:10px;min-width:0}
+.b em{height:10px;border-radius:999px;background:#3a3c33;flex:none;transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.b.a em{background:var(--lime)}
+.b small{font:12px var(--mono);color:var(--dim);white-space:nowrap}
+.b.a small{color:var(--lime)}
+.pct{font:600 22px var(--mono);color:var(--lime);text-align:end}
+.note{margin-top:22px;color:var(--dim);font-size:14px;max-width:80ch}
+.note b{color:var(--text);font-weight:600}
+
+/* co2 + terminal */
+.duo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
+.co2{border-radius:var(--r);padding:clamp(24px,3.4vw,40px);background:linear-gradient(160deg,#171a12,#10120d);border:1px solid var(--line2);display:flex;flex-direction:column;gap:18px;min-width:0}
+.badge{align-self:flex-start;font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;color:var(--dim)}
+.co2 .big{font:600 clamp(56px,7vw,96px)/.95 var(--mono);letter-spacing:-.05em}
+.co2 .big small{font-size:.32em;letter-spacing:0;color:var(--dim);margin-inline-start:.3em}
+.co2 .from{font:15px var(--mono);color:var(--dim)}
+.co2 .scale{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line2);padding-top:16px;font:14px var(--mono)}
+.co2 .formula{font:12px/1.6 var(--mono);color:var(--faint);margin-top:auto}
+.term{border-radius:var(--r);border:1px solid var(--line2);background:#0a0b09;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.term .tb{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.term .tb .cap{margin-inline-start:8px}
+.term pre{font:12.5px/1.7 var(--mono);padding:18px 18px 22px;overflow-x:auto;color:#c9c5ba;flex:1}
+.term .p{color:var(--lime)}
+.term .h{color:var(--text);font-weight:600}
+.term .g{color:var(--lime)}
+.term .d{color:var(--faint)}
+
+/* fixes */
+.fixes{list-style:none;counter-reset:f}
+.fixes li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);counter-increment:f}
+.fixes li:first-child{border-top:1px solid var(--line)}
+.fixes .rule{display:flex;align-items:baseline;gap:14px;min-width:0;font:600 15px var(--mono)}
+.fixes .rule::before{content:counter(f,decimal-leading-zero);color:var(--faint);font-weight:400}
+.fixes .fx{color:var(--dim);text-align:end;min-width:0;font-size:15px}
+.fixes .fx b{color:var(--lime);font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:36px 0 56px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* motion (switch in the header; the page is complete without it) */
+.m .rise{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.m .rise.in{opacity:1;transform:none}
+.m .b em{transform:scaleX(0)}
+.m .in .b em{transform:scaleX(1)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat+.stat{border-inline-start:0;border-top:1px solid var(--line2)}
+  .row{grid-template-columns:minmax(0,1fr) 64px}
+  .row .bars{grid-column:1/-1;grid-row:2}
+  .fixes li{flex-direction:column;gap:6px}
+  .fixes .fx{text-align:start;padding-inline-start:34px}
+  .brand small{display:none}
+  .term pre{font-size:11px}
+}
+@media (max-width:440px){
+  .cells{gap:4px}
+  .toggle .lbl{display:none}
+  .toggle{padding:6px 8px}
+}
+</style>
+</head>
+<body class="m">
+<header id="hdr">
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="none" stroke="#c8f542" stroke-width="1.5"/><rect x="6" y="6" width="4" height="4" rx="1" fill="#c8f542"/><rect x="12" y="6" width="4" height="4" rx="1" fill="#3a3c33"/><rect x="6" y="12" width="4" height="4" rx="1" fill="#3a3c33"/><rect x="12" y="12" width="4" height="4" rx="1" fill="#3a3c33"/></svg>
+      greenskill <small>· /greenskill-analyser · report</small>
+    </div>
+    <button class="toggle" id="motion" aria-pressed="true"><span class="sw"></span><span class="lbl">Motion</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="rise">
+        <div class="kicker"><span class="dot"></span>Found · fixed · measured</div>
+        <h1><span class="after">−99<span class="u">%</span></span></h1>
+        <p class="lede">bytes per visit on the gallery page: <b class="before">35.5&nbsp;MB</b> → <b class="after">227&nbsp;KB</b>.</p>
+        <p class="sub">One AI skill finds resource-hungry code (network calls in loops, N+1 queries, repeated I/O, heavy images), fixes it, then measures before and after.</p>
+        <div class="cmd mono"><span>$</span> npm run demo <span class="cap">≈ 45 s</span></div>
+      </div>
+      <figure class="grid rise" aria-label="157 squares of 227 KB: the old page. One square: the fixed page.">
+        <div class="top"><span class="cap">[ fig. 1 — one square = 227 KB ]</span><span class="cap">390 px · cold cache</span></div>
+        <div class="cells" id="cells"></div>
+        <div class="legend cap"><span><i></i>before · 157 squares · 35.5 MB</span><span class="l"><i></i>after · 1 square</span></div>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="head rise"><h2>The sample</h2><p>A museum-tour script written to waste, then fixed by the skill. Same output, checked with <span class="mono">deepStrictEqual</span>.</p></div>
+      <div class="stats rise">
+        <div class="stat"><div class="was">was 80</div><div class="n after">2</div><p>HTTP requests to build the tour of 40 exhibits.</p><span class="cap">[ network-in-loop · n-plus-1 ]</span></div>
+        <div class="stat"><div class="was">was 3.9 s</div><div class="n after">0.1 s</div><p>Wall time, average of 3 runs, 30 ms API latency.</p><span class="cap">[ −98 % ]</span></div>
+        <div class="stat"><div class="was">was 34</div><div class="n after">0</div><p>Scanner findings on the 4 sample folders.</p><span class="cap">[ 15 high → 0 ]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head rise"><h2>Real code · grandline</h2><p>The national project. The skill proposed 4 fixes, the code owner applied them, and both versions were measured the same way.</p></div>
+      <div class="rows rise" id="rows"></div>
+      <p class="note rise"><b>What we do not claim:</b> server time over HTTP on localhost. It stays inside the noise (4 to 34 %), so only bytes and query counts are reported. Measured in-process, the SQL fix saves 50 %.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap duo">
+      <div class="co2 rise">
+        <span class="badge">Estimate · not a measurement</span>
+        <div class="from">CO2e per visit, gallery page</div>
+        <div class="big"><span class="after">0.03</span><small>g</small></div>
+        <div class="from">was <span class="before">5.40 g</span></div>
+        <div class="scale"><span class="before">10 000 visits</span><span><span class="before">54 kg</span> → <span class="after">0.3 kg</span></span></div>
+        <p class="formula">bytes transferred × Sustainable Web Design v4<br>CO2.js · global grid · ≈ 148 g CO2e per GB</p>
+      </div>
+      <div class="term rise">
+        <div class="tb"><i></i><i></i><i></i><span class="cap">[ fig. 2 — real output of npm run demo ]</span></div>
+<pre><span class="p">$</span> npm run demo
+<span class="h">1) Scanner: findings before and after the fix</span>
+   before      19 findings: <span class="d">6 high</span>, 9 medium, 4 low
+   after        <span class="g">0 findings</span>
+   web/before  15 findings: <span class="d">9 high</span>, 5 medium, 1 low
+   web/after    <span class="g">0 findings</span>
+<span class="h">2) Tour script</span>              before    after  saved
+   HTTP requests               80        <span class="g">2</span>   <span class="g">98 %</span>
+   Wall time              3714 ms    <span class="g">95 ms</span>   <span class="g">97 %</span>
+   File reads                  40        <span class="g">0</span>  <span class="g">100 %</span>
+<span class="h">3) Gallery page</span> (390 px, cold)  before     after  saved
+   transferred          35555.5 KB  <span class="g">227.1 KB</span>   <span class="g">99 %</span>
+   requests                     23        <span class="g">11</span>   <span class="g">52 %</span>
+   LCP                      404 ms    <span class="g">140 ms</span>   <span class="g">65 %</span>
+<span class="d">Output identical before and after.</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head rise"><h2>Fixes</h2><p>Most impactful first.</p></div>
+      <ol class="fixes rise">
+        <li><span class="rule">heavy-image</span><span class="fx">PNG 4.4 MB at 1600 px → <b>AVIF ≈ 28 KB</b>, sized, lazy</span></li>
+        <li><span class="rule">network-in-loop</span><span class="fx">40 × <span class="mono">fetch(id)</span> → <b>1 batched request</b></span></li>
+        <li><span class="rule">n-plus-1-query</span><span class="fx">21 SQL queries per list → <b>2</b> (grandline)</span></li>
+        <li><span class="rule">no-http-compression</span><span class="fx">HTML, JS, CSS, JSON sent raw → <b>gzip / brotli</b></span></li>
+        <li><span class="rule">static-no-cache</span><span class="fx">assets re-downloaded every visit → <b>Cache-Control 1 h</b></span></li>
+        <li><span class="rule">interval-polling</span><span class="fx">every 500 ms → <b>every 30 s, tab visible only</b></span></li>
+        <li><span class="rule">sync-io-in-loop</span><span class="fx">40 disk reads → <b>read once</b></span></li>
+        <li><span class="rule">effect-without-deps</span><span class="fx">refetch on every render → <b>Server Component</b></span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cap">
+    <span>GreenSkill · Nuit de l'Info 2026 · team maurinight</span>
+    <span>This report: one HTML file, no image, no font file, no framework · <span class="after" id="weight">≈ 19 KB</span></span>
+  </div>
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const body = document.body;
+
+// fig. 1: 157 squares of 227 KB = the old page (35.5 MB); one stays lit = the fixed page
+const cells = $("#cells");
+for (let i = 0; i < 157; i++) cells.appendChild(document.createElement("i"));
+const all = [...cells.children];
+const lit = all[0];
+let timer;
+function settle(animate) {
+  clearInterval(timer);
+  all.forEach((c) => c.classList.remove("off", "on"));
+  if (!animate) { all.forEach((c) => c.classList.add("off")); lit.classList.remove("off"); lit.classList.add("on"); return; }
+  const order = all.slice(1).reverse();
+  let k = 0;
+  setTimeout(() => {
+    timer = setInterval(() => {
+      for (let j = 0; j < 4 && k < order.length; j++) order[k++].classList.add("off");
+      if (k >= order.length) { clearInterval(timer); lit.classList.add("on"); }
+    }, 22);
+  }, 700);
+}
+
+// grandline before/after rows
+const rows = [
+  ["First visit + exhibitions", "bytes on the wire", 103.5, 20.3, "KB"],
+  ["/api/exhibitions JSON", "bytes on the wire", 44.9, 3.6, "KB"],
+  ["Repeat visit", "assets downloaded again", 50.3, 0, "KB"],
+  ["GET /api/exhibitions", "SQL queries", 21, 2, ""],
+  ["curate() · 12 items", "SQL queries", 12, 1, ""],
+];
+$("#rows").innerHTML = rows.map(([w, s, b, a, u]) => {
+  const fmt = (v) => (u ? `${v} ${u}` : String(v));
+  const pct = Math.round((1 - a / b) * 100);
+  return `<div class="row"><div class="what"><b>${w}</b><span>${s}</span></div>
+    <div class="bars"><div class="b"><em style="width:calc(${100}% - 80px)"></em><small>${fmt(b)}</small></div>
+    <div class="b a"><em style="width:max(4px, calc((100% - 80px) * ${a / b}))"></em><small>${fmt(a)}</small></div></div>
+    <div class="pct">−${pct}%</div></div>`;
+}).join("");
+
+// reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll(".rise").forEach((el) => io.observe(el));
+
+// motion switch (never decided by prefers-reduced-motion: the owner's Windows has animations off)
+const btn = $("#motion");
+function setMotion(on) {
+  btn.setAttribute("aria-pressed", String(on));
+  body.classList.toggle("m", on);
+  try { localStorage.setItem("gs-motion", on ? "1" : "0"); } catch {}
+  settle(on);
+}
+btn.addEventListener("click", () => setMotion(btn.getAttribute("aria-pressed") !== "true"));
+let saved = null; try { saved = localStorage.getItem("gs-motion"); } catch {}
+setMotion(saved !== "0" && !new URLSearchParams(location.search).has("still"));
+
+// sticky header: shadow only after scrolling
+const hdr = $("#hdr");
+addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 8), { passive: true });
+</script>
+</body>
+</html>
