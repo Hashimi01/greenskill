@@ -79,8 +79,6 @@ const RULES_ANYWHERE = [
     why: "Full serialise + parse to copy: avoid the copy, or use structuredClone only where mutation happens." },
   { rule: "await-in-sequence", sev: "medium", re: /for\s*\(\s*(const|let)\s+\w+\s+of[^)]*\)\s*\{[^}]*\bawait\b/g,
     why: "Independent awaits run one after another: Promise.all (with a concurrency limit) cuts wall time." },
-  { rule: "effect-without-deps", sev: "high", re: /useEffect\(\s*(async\s*)?\(\s*\)\s*=>\s*\{[\s\S]*?\}\s*\)\s*;/g,
-    why: "useEffect without a dependency array runs after every render: add [] or the real deps." },
   { rule: "fetch-in-effect-no-cache", sev: "low", re: /useEffect\([\s\S]{0,200}?\bfetch\(/g,
     why: "Client fetch on mount: prefer a Server Component / static data, or cache (SWR, revalidate)." },
   { rule: "inline-object-prop", sev: "low", re: /\bstyle=\{\{|\b\w+=\{\[\s*[^\]]+\]\}/g,
@@ -117,11 +115,27 @@ for (const f of files) {
   for (const r of RULES_IN_LOOP)
     for (const m of src.matchAll(r.re))
       if (inside(loops, m.index)) add(r.rule, r.sev, rel, lineOf(src, m.index), lineText(src, m.index), r.why);
+  const isClient = /^\s*["']use client["']/.test(src) || /\.(html|vue|svelte)$/.test(ext);
   for (const r of RULES_ANYWHERE)
     for (const m of src.matchAll(r.re)) {
-      if (r.rule === "effect-without-deps" && /\}\s*,\s*\[/.test(m[0])) continue;
+      if (r.rule === "inline-object-prop" && !isClient) continue; // server components do not re-render
       add(r.rule, r.sev, rel, lineOf(src, m.index), lineText(src, m.index), r.why);
     }
+  // useEffect with no dependency array: match its parentheses and look for a top-level comma.
+  for (const m of src.matchAll(/\buse(Layout)?Effect\(/g)) {
+    let depth = 0, hasDeps = false, quote = null;
+    for (let j = m.index + m[0].length - 1; j < src.length; j++) {
+      const c = src[j];
+      if (quote) { if (c === "\\") j++; else if (c === quote) quote = null; continue; }
+      if (c === '"' || c === "'" || c === "`") quote = c;
+      else if ("({[".includes(c)) depth++;
+      else if (")}]".includes(c) && --depth === 0) break;
+      else if (c === "," && depth === 1) hasDeps = true;
+    }
+    if (!hasDeps)
+      add("effect-without-deps", "high", rel, lineOf(src, m.index), lineText(src, m.index),
+        "useEffect without a dependency array runs after every render: add [] or the real deps.");
+  }
   if (src.length > 40_000)
     add("huge-module", "low", rel, 0, `${(src.length / 1024).toFixed(0)} KB source`,
       "Very large module: split it, lazy-load with dynamic import() where it is not needed at first paint.");
