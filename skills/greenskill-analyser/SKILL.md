@@ -1,7 +1,6 @@
 ---
 name: greenskill-analyser
 description: Find and fix the code that wastes energy, memory, CPU, disk I/O or network in a project, then prove the gain with before/after measurements. Use when the user says «réduis la consommation de …», «rends ce code plus sobre», «green code», «optimise la consommation», «reduce the resource usage of …», types /greenskill-analyser, or asks why an app is slow, heavy, or makes too many requests. Detects network calls in loops, N+1 queries, repeated file I/O, needless memory copies, heavy images, excess React re-renders, polling, and oversized JS bundles.
-argument-hint: "[path or feature to analyse, e.g. app/src or «la page d'accueil»]"
 ---
 
 # GreenSkill analyser

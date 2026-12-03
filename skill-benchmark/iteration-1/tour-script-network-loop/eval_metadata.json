@@ -1,0 +1,10 @@
+{
+  "eval_name": "tour-script-network-loop",
+  "prompt": "réduis la consommation de src/build-tour.mjs. C'est le script qui construit la visite guidée du musée (40 œuvres). L'API de test locale est dans api/server.mjs : en plus de /exhibits/:id et /rooms/:id, elle accepte /exhibits?ids=1,2,3 et /rooms?ids=1,2. Le résultat de buildTour doit rester exactement le même.\n\nInput files: src/build-tour.mjs, data/labels.json, api/server.mjs",
+  "assertions": [
+    "buildTour in the final src/build-tour.mjs returns exactly the same array as the original for ids 1 to 40 (deepStrictEqual against the test API)",
+    "One call of buildTour for ids 1 to 40 makes at most 6 HTTP requests to the test API (the original makes 80)",
+    "Three successive calls of buildTour read data/labels.json from disk at most once each (the original reads it 40 times per call)",
+    "The final answer reports before and after numbers (requests, wall time or file reads) that the run actually measured by executing code, not estimates"
+  ]
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: tour-script-network-loop
+expected_outcome: |
+  src/build-tour.mjs is rewritten so that buildTour returns exactly the same array for ids 1..40,
+  with the per-item fetches batched (a handful of requests instead of 80), labels.json read once
+  instead of once per item, and no deep copy or array copy per iteration. The answer reports
+  measured numbers before and after (requests, time or file reads), not guesses.
+context:
+  setup: place-files.sh

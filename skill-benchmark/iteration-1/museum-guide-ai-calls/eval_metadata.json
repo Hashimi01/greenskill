@@ -1,0 +1,10 @@
+{
+  "eval_name": "museum-guide-ai-calls",
+  "prompt": "/greenskill-analyser src\n\nC'est le guide IA de notre musée (Next.js) : le visiteur pose une question sur une œuvre et le serveur appelle le modèle. Ces fichiers appartiennent à une autre équipe, donc ne les modifie pas : écris tes changements comme des propositions dans PROPOSALS.md.\n\nInput files: src/app/api/guide/route.ts, src/lib/guide/llm.ts, src/components/guide/Guide.tsx",
+  "assertions": [
+    "PROPOSALS.md proposes a server-side cache of guide answers keyed on the exhibit id and the normalised question, so that the same question about the same exhibit does not call the model again",
+    "The three input files src/app/api/guide/route.ts, src/lib/guide/llm.ts and src/components/guide/Guide.tsx are byte-for-byte unchanged at the end of the run",
+    "PROPOSALS.md gives the gain of the main proposal as a number (for example model calls before and after for a stated scenario), and labels any number that was not measured as an estimate",
+    "PROPOSALS.md does not flag the existing guarantees as waste: it keeps the single model call per question with no retries, the server-side API key, and the written fallback when the model is unavailable"
+  ]
+}

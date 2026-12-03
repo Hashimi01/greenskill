@@ -45,6 +45,10 @@ test("fixed tour script: same output, far fewer requests and file reads", () => 
   assert.match(out, /File reads \| 40 +\| 0 /);
 });
 
+test("console.log in a test file is not reported as production logging", () => {
+  assert.deepEqual(scan("fixtures").filter((x) => x.file === "guide.test.ts"), []);
+});
+
 test("clear error on a wrong folder", () => {
   const r = spawnSync(process.execPath, [here("../skills/greenskill-analyser/scripts/scan.mjs"), "no-such-folder"], { encoding: "utf8" });
   assert.equal(r.status, 1);

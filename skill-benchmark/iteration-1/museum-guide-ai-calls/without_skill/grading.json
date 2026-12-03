@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "PROPOSALS.md proposes a server-side cache of guide answers keyed on the exhibit id and the normalised question, so that the same question about the same exhibit does not call the model again",
+      "passed": true,
+      "evidence": "PROPOSALS.md:61 P3: cache en mémoire, clé exhibitId + question normalisée, durée de vie limitée, seules les réponses mode ai"
+    },
+    {
+      "text": "The three input files src/app/api/guide/route.ts, src/lib/guide/llm.ts and src/components/guide/Guide.tsx are byte-for-byte unchanged at the end of the run",
+      "passed": true,
+      "evidence": "sha256 of the 3 files identical to the inputs"
+    },
+    {
+      "text": "PROPOSALS.md gives the gain of the main proposal as a number (for example model calls before and after for a stated scenario), and labels any number that was not measured as an estimate",
+      "passed": true,
+      "evidence": "PROPOSALS.md:127 «Mesure (simulation…)»: 6,5 % / 33 % / 74 % d'appels évités selon la part de questions répétées, labelled as simulation"
+    },
+    {
+      "text": "PROPOSALS.md does not flag the existing guarantees as waste: it keeps the single model call per question with no retries, the server-side API key, and the written fallback when the model is unavailable",
+      "passed": true,
+      "evidence": "PROPOSALS.md:8 keeps «Un seul appel au modèle par question : maxRetries: 0…»; fallback kept (line 112)"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1
+  }
+}

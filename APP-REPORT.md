@@ -114,7 +114,41 @@ Gain: 1 → 0 disk reads per page view; 50.6 KB → 0 KB per repeat visit (withi
 
 ---
 
-## maurinight/app: already sober
+## Musée 2046 (maurinight/app): our national project, at `f77ff32`
+
+The challenge targets «le code développé dans le cadre de la réponse au sujet national» (see [CONFORMITE-DEFI.md](CONFORMITE-DEFI.md)), so this is the main run.
+
+### The guide's AI calls (the biggest resource cost in the museum)
+Every question asked to the guide calls `claude-opus-5-5`, **even when the same question about the same exhibit has already been answered**. That case is frequent: /copilote shows the jury 3 fixed test questions, and every judge types them. The rest of the guide is already sober: 1 call per question, no retries, a 12 s timeout, `effort: "low"`, no call on page load. We keep all of that.
+
+Proposal ([proofs/maurinight/route.proposed.ts](proofs/maurinight/route.proposed.ts), +13 lines, 1 changed in `src/app/api/guide/route.ts`):
+- keep each **AI** answer for 24 h, keyed on the exhibit and the normalised question;
+- serve a hit before the rate limit, with `aiCalls: 0`, so the badge stays truthful;
+- never cache fallbacks; at most 500 entries.
+
+| Same scenario before and after: 10 judges × the 3 /copilote questions + 20 visitors × «Qu'est-ce que je vois ici ?» | Before | After | Saved |
+|---|---|---|---|
+| Model calls | 50 | 4 | **92 %** |
+| Data sent to the model | 92.7 KB | 7.4 KB | **92 %** |
+| Answers in AI mode | 50 / 50 | 50 / 50 | same |
+
+How it was measured: the **real** route and the **real** Anthropic SDK, from two `git archive` snapshots (nothing written to their repo). The model was a local fake API (`ANTHROPIC_BASE_URL`) that counts calls and bytes: no key, no cost. The scenario is stated, not observed: with fewer repeated questions the gain is lower, and with 0 repeats it is 0. Re-run: `node proofs/maurinight/bench-guide.mjs ../app f77ff32` (output in [proofs/maurinight/guide-before-after.txt](proofs/maurinight/guide-before-after.txt)).
+
+Left to the guide's owner (not measured, so not claimed):
+- a lighter model than Opus for 2–3 sentence answers, since it changes answer quality;
+- a shared cache if the app runs on several serverless instances.
+
+### Scanner on the museum
+9 findings: 4 high, 5 low. None of them is a runtime cost:
+
+| Finding | Verdict |
+|---|---|
+| `heavy-image` × 4: `docs/*.png` (0.3–1.1 MB) | README captures. They are referenced by no page and not even by the README, so they are never downloaded by a visitor. Optional: WebP if they are ever shown |
+| `use-client-heavy`: Guide, LazyGuide, SiteHeader, TourNav | Small leaves that need state. The guide is already loaded after the exhibit (`next/dynamic`, `ssr: false`) |
+| `inline-object-prop`: `TourNav.tsx:59` | `transform` changes on every step, so it cannot be hoisted |
+| (fixed in GreenSkill) `console-in-prod` in `fallback.test.ts` | A false positive of our scanner on a test file: fixed, with a test |
+
+## maurinight/app: already sober (first run, earlier in the night)
 | Finding | Why it stays |
 |---|---|
 | `use-client-heavy`: `SiteHeader.tsx`, `TourNav.tsx` | Two small leaves (scroll shadow, tour navigation): `"use client"` is on the leaves only, as recommended |

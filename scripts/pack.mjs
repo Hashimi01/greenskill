@@ -23,7 +23,7 @@ The scanner needs only Node 18+. To measure pages in a browser, the project also
 \`npm i -D playwright @tgwf/co2 sharp && npx playwright install chromium-headless-shell\`.
 `;
 
-const walk = (dir) => readdirSync(dir).flatMap((f) => {
+const walk = (dir) => readdirSync(dir).filter((f) => f !== "evals").flatMap((f) => {
   const p = join(dir, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });

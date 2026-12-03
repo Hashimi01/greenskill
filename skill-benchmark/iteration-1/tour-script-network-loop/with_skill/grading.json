@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "buildTour in the final src/build-tour.mjs returns exactly the same array as the original for ids 1 to 40 (deepStrictEqual against the test API)",
+      "passed": true,
+      "evidence": "deepStrictEqual vs original: true"
+    },
+    {
+      "text": "One call of buildTour for ids 1 to 40 makes at most 6 HTTP requests to the test API (the original makes 80)",
+      "passed": true,
+      "evidence": "2 requests per call (original 80)"
+    },
+    {
+      "text": "Three successive calls of buildTour read data/labels.json from disk at most once each (the original reads it 40 times per call)",
+      "passed": true,
+      "evidence": "1.00 reads of labels.json per call (original 40)"
+    },
+    {
+      "text": "The final answer reports before and after numbers (requests, wall time or file reads) that the run actually measured by executing code, not estimates",
+      "passed": true,
+      "evidence": "ANSWER.md:5 «Avant / après (mesuré, node bench/bench.mjs…)»: 80 → 2 requêtes, 3761 ms → 100 ms (médiane de 5), from bench/bench.mjs that was executed"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1
+  }
+}

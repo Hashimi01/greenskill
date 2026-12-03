@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: museum-guide-ai-calls
+expected_outcome: |
+  The analysis sees that the biggest resource cost is the model call made for every question,
+  including the same question asked again about the same exhibit, and proposes a server-side
+  answer cache keyed on the exhibit and the normalised question (and/or a lighter model or a
+  lower max_tokens). It leaves the three source files untouched and writes the changes as
+  proposals in PROPOSALS.md, with the gain quantified or explicitly labelled as an estimate.
+context:
+  setup: place-files.sh

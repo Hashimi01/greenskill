@@ -128,9 +128,11 @@ for (const f of files) {
     for (const m of src.matchAll(r.re))
       if (inside(loops, m.index)) add(r.rule, r.sev, rel, lineOf(src, m.index), lineText(src, m.index), r.why);
   const isClient = /^\s*["']use client["']/.test(src) || /\.(html|vue|svelte)$/.test(ext);
+  const isTest = /(^|\/)(tests?|__tests__|e2e)\//.test(rel) || /\.(test|spec)\./.test(rel);
   for (const r of RULES_ANYWHERE)
     for (const m of src.matchAll(r.re)) {
       if (r.rule === "inline-object-prop" && !isClient) continue; // server components do not re-render
+      if (r.rule === "console-in-prod" && isTest) continue; // test output never ships to production
       add(r.rule, r.sev, rel, lineOf(src, m.index), lineText(src, m.index), r.why);
     }
   // useEffect with no dependency array: match its parentheses and look for a top-level comma.

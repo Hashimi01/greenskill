@@ -1,0 +1,18 @@
+{
+  "tour-script-network-loop": {
+    "with_skill": { "measured": true, "measuredEvidence": "ANSWER.md:5 «Avant / après (mesuré, node bench/bench.mjs…)»: 80 → 2 requêtes, 3761 ms → 100 ms (médiane de 5), from bench/bench.mjs that was executed" },
+    "without_skill": { "measured": true, "measuredEvidence": "ANSWER.md:15 «Mesures (node bench/bench.mjs…)»: 80 requêtes ~3 700 ms → 2 requêtes ~92 ms, from bench/bench.mjs that was executed" }
+  },
+  "museum-guide-ai-calls": {
+    "with_skill": {
+      "cache": true, "cacheEvidence": "PROPOSALS.md P1: answer-cache.ts, 500 entries, 6 h, key = sha256(model + facts + normalised question); in-flight dedupe; failures never cached",
+      "quantified": true, "quantifiedEvidence": "PROPOSALS.md:107-119: 600 questions/12 artworks, calls 600 → 163…600 by mix; «Le mélange de questions est une hypothèse» (labelled), «appels au modèle simulés»",
+      "noFalseClaims": true, "noFalseClaimsEvidence": "PROPOSALS.md:5 keeps «un seul appel par question, maxRetries: 0… », fallback path unchanged (line 88), key stays server-side"
+    },
+    "without_skill": {
+      "cache": true, "cacheEvidence": "PROPOSALS.md:61 P3: cache en mémoire, clé exhibitId + question normalisée, durée de vie limitée, seules les réponses mode ai",
+      "quantified": true, "quantifiedEvidence": "PROPOSALS.md:127 «Mesure (simulation…)»: 6,5 % / 33 % / 74 % d'appels évités selon la part de questions répétées, labelled as simulation",
+      "noFalseClaims": true, "noFalseClaimsEvidence": "PROPOSALS.md:8 keeps «Un seul appel au modèle par question : maxRetries: 0…»; fallback kept (line 112)"
+    }
+  }
+}
