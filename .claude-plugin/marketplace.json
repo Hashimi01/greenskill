@@ -1,0 +1,15 @@
+{
+  "name": "greenskill",
+  "description": "GreenSkill: find and fix resource-hungry code, with measured before/after (Nuit de l'Info 2026, team maurinight).",
+  "owner": { "name": "Team maurinight, Nuit de l'Info 2026" },
+  "plugins": [
+    {
+      "name": "greenskill",
+      "source": "./",
+      "description": "Find and fix resource-hungry code (network calls in loops, N+1, repeated I/O, memory copies, heavy images, re-renders, big bundles), with measured before/after.",
+      "version": "1.0.0",
+      "category": "performance",
+      "tags": ["green-it", "performance", "sobriety", "n+1", "images"]
+    }
+  ]
+}

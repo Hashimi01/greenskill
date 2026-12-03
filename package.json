@@ -8,7 +8,8 @@
     "scan": "node skills/greenskill-analyser/scripts/scan.mjs",
     "demo": "node sample/demo.mjs",
     "record": "node sample/record-demo.mjs proofs/demo-output.txt",
-    "measure": "node skills/greenskill-analyser/scripts/measure.mjs"
+    "measure": "node skills/greenskill-analyser/scripts/measure.mjs",
+    "pack": "node scripts/pack.mjs"
   },
   "devDependencies": {
     "@tgwf/co2": "^0.19.0",

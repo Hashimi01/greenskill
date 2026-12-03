@@ -2,3 +2,4 @@ node_modules/
 greenskill-*.json
 sample/web/before/img/
 sample/web/after/img/
+dist/
