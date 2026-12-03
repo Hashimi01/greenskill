@@ -29,6 +29,15 @@ test("useEffect: [] after an options object is not a false positive; a missing a
   assert.deepEqual(f.map((x) => x.line), [10]);
 });
 
+test("server: hidden N+1 behind helpers, file read per request, no compression, static without cache", () => {
+  const f = scan("fixtures").filter((x) => x.file === "server.ts");
+  const has = (rule, line) => f.some((x) => x.rule === rule && (line === undefined || x.line === line));
+  assert.ok(has("n-plus-1-query", 15), "rows.map(withDetails) where withDetails -> getItem -> prepare");
+  assert.ok(has("sync-io-per-call", 19));
+  assert.ok(has("no-http-compression"));
+  assert.ok(has("static-no-cache", 20));
+});
+
 test("fixed tour script: same output, far fewer requests and file reads", () => {
   const out = execFileSync(process.execPath, [here("../sample/bench.mjs")], { encoding: "utf8" });
   assert.match(out, /Output identical/);
