@@ -1,0 +1,10 @@
+grandline/app e108d75 → 20c4434: real parcours.ts, SQL executions counted per call (fresh temp DB)
+
+| Request | SQL before | SQL after | Answer |
+|---|---|---|---|
+| GET /api/visite | 10 | 2 | same works, order and text (+ new fields) |
+| GET /api/collections/hasards | 10 | 2 | same works, order and text (+ new fields) |
+
+`createdAt` and `touchedAt` are not compared: they are the seeding time of each fresh temporary database.
+
+Fields added by 20c4434 (not part of the fix): who, why, image

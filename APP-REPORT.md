@@ -31,6 +31,18 @@ b5 applied the 4 proposals as `green:` commits: `5f5a475`, `bfc3020`, `c0c2b2a`,
 Proof: `node proofs/grandline/bench-http.mjs ../../grandline/app 58d1845 5eaf0ce` (output in `proofs/grandline/http-before-after.txt`).
 *Estimate, not a measurement: bytes × Sustainable Web Design v4 (CO2.js, about 148 g CO2e/GB). At 10 000 first visits that is about 160 g → 30 g CO2e.
 
+## grandline/app: second pass (`e108d75` → `20c4434`)
+A later read-only pass found one more real N+1, in `src/domain/parcours.ts`: `byTitle()` made 2 queries for each work of the guided tour and of the «hasards» collection. b5 applied our proposal: one batched `title_key` lookup, then `getByIds()` (one `WHERE id IN (…)`). GreenSkill re-measured **the real code at both commits** (snapshots, fresh temporary database, SQL counted per call):
+
+| Request | SQL before | SQL after | Answer |
+|---|---|---|---|
+| `GET /api/visite` | 10 | 2 | same works, same order, same text |
+| `GET /api/collections/hasards` | 10 | 2 | same works, same order, same text |
+
+Every field of the old answer is unchanged in the new one; the same commit also adds 3 fields (`who`, `why`, `image`), which are not part of this fix. Proof: `node proofs/grandline/bench-parcours-commits.mjs ../../grandline/app e108d75 20c4434` (output in [proofs/grandline/parcours-e108d75-20c4434.txt](proofs/grandline/parcours-e108d75-20c4434.txt)).
+
+The same commit replaces `max-age=3600` on `/assets/*` with `Cache-Control: no-cache` + a weak `ETag`, as we advised: the file names are not hashed, so a 1-hour cache could serve a stale file after a deploy. A repeat visit now asks once per asset and gets a `304` with no body, so the assets are still not downloaded again (b5 checked the 304 live; GreenSkill did not re-measure it). The 2nd pass also showed that `fresque.ts:115` was a false positive of our scanner (a query in a `for…of` header runs once): fixed in the scanner, with a test.
+
 ## grandline/app: the proposals as sent (measured before they were applied)
 
 ### 1. N+1 on `GET /api/exhibitions` (high)
