@@ -1,0 +1,9 @@
+Musée 2046 guide, f77ff32 → bd82184: real route + real SDK, fake model. Scenario: 10 judges × the 3 /copilote questions + 20 visitors × «Qu'est-ce que je vois ici ?»
+
+| Measure | Before | After | Saved |
+|---|---|---|---|
+| Questions asked | 50 | 50 | |
+| Model calls (counted by the fake API) | 50 | 4 | **92 %** |
+| Data sent to the model | 92.7 KB | 7.4 KB | **92 %** |
+| Answers in AI mode / written fallback | 50 / 0 | 50 / 0 | |
+| Distinct answers returned | 1 | 1 | |

@@ -121,18 +121,18 @@ The challenge targets «le code développé dans le cadre de la réponse au suje
 ### The guide's AI calls (the biggest resource cost in the museum)
 Every question asked to the guide calls `claude-opus-5-5`, **even when the same question about the same exhibit has already been answered**. That case is frequent: /copilote shows the jury 3 fixed test questions, and every judge types them. The rest of the guide is already sober: 1 call per question, no retries, a 12 s timeout, `effort: "low"`, no call on page load. We keep all of that.
 
-Proposal ([proofs/maurinight/route.proposed.ts](proofs/maurinight/route.proposed.ts), +13 lines, 1 changed in `src/app/api/guide/route.ts`):
+**Applied** by the guide's owner in commit `bd82184` (branch `chemin`), after our proposal ([proofs/maurinight/route.proposed.ts](proofs/maurinight/route.proposed.ts), +13 lines, 1 changed in `src/app/api/guide/route.ts`). The committed version also shares one in-flight call between identical questions arriving together, and puts the model name in the key:
 - keep each **AI** answer for 24 h, keyed on the exhibit and the normalised question;
 - serve a hit before the rate limit, with `aiCalls: 0`, so the badge stays truthful;
 - never cache fallbacks; at most 500 entries.
 
-| Same scenario before and after: 10 judges × the 3 /copilote questions + 20 visitors × «Qu'est-ce que je vois ici ?» | Before | After | Saved |
+| Same scenario, `f77ff32` (before) vs `bd82184` (the fix as committed): 10 judges × the 3 /copilote questions + 20 visitors × «Qu'est-ce que je vois ici ?» | Before | After | Saved |
 |---|---|---|---|
 | Model calls | 50 | 4 | **92 %** |
 | Data sent to the model | 92.7 KB | 7.4 KB | **92 %** |
 | Answers in AI mode | 50 / 50 | 50 / 50 | same |
 
-How it was measured: the **real** route and the **real** Anthropic SDK, from two `git archive` snapshots (nothing written to their repo). The model was a local fake API (`ANTHROPIC_BASE_URL`) that counts calls and bytes: no key, no cost. The scenario is stated, not observed: with fewer repeated questions the gain is lower, and with 0 repeats it is 0. Re-run: `node proofs/maurinight/bench-guide.mjs ../app f77ff32` (output in [proofs/maurinight/guide-before-after.txt](proofs/maurinight/guide-before-after.txt)).
+How it was measured: the **real** route and the **real** Anthropic SDK, from two `git archive` snapshots (nothing written to their repo). The model was a local fake API (`ANTHROPIC_BASE_URL`) that counts calls and bytes: no key, no cost. The scenario is stated, not observed: with fewer repeated questions the gain is lower, and with 0 repeats it is 0. Re-run: `node proofs/maurinight/bench-guide.mjs ../app f77ff32 bd82184` (output in [proofs/maurinight/guide-f77ff32-bd82184.txt](proofs/maurinight/guide-f77ff32-bd82184.txt)); the committed fix gives exactly the figures measured on the proposal ([guide-before-after.txt](proofs/maurinight/guide-before-after.txt)).
 
 Left to the guide's owner (not measured, so not claimed):
 - a lighter model than Opus for 2–3 sentence answers, since it changes answer quality;

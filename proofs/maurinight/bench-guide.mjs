@@ -13,7 +13,8 @@ import { copyFileSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [app = "../app", rev = "HEAD"] = process.argv.slice(2);
+// optional 3rd arg: a committed "after" revision (the fix as the app applied it) instead of route.proposed.ts
+const [app = "../app", rev = "HEAD", afterRev] = process.argv.slice(2);
 const appAbs = resolve(app);
 const tsx = resolve(appAbs, "../../grandline/app/node_modules/tsx/dist/cli.mjs"); // maurinight/app ships no tsx
 const work = mkdtempSync(join(tmpdir(), "greenskill-guide-"));
@@ -54,9 +55,9 @@ out.answers = out.answers.size;
 console.log(JSON.stringify(out));
 `;
 
-function snapshot(label) {
+function snapshot(label, at) {
   const dir = join(work, label);
-  execFileSync("git", ["-C", appAbs, "archive", "--prefix", `${label}/`, "-o", join(work, `${label}.tar`), rev, "--", "."]);
+  execFileSync("git", ["-C", appAbs, "archive", "--prefix", `${label}/`, "-o", join(work, `${label}.tar`), at, "--", "."]);
   execFileSync("tar", ["-xf", `${label}.tar`], { cwd: work });
   symlinkSync(join(appAbs, "node_modules"), join(dir, "node_modules"), "junction");
   writeFileSync(join(dir, "bench-run.mts"), RUNNER);
@@ -66,8 +67,8 @@ function snapshot(label) {
 const result = {};
 try {
   for (const label of ["before", "after"]) {
-    const dir = snapshot(label);
-    if (label === "after") copyFileSync(resolve("proofs/maurinight/route.proposed.ts"), join(dir, "src/app/api/guide/route.ts"));
+    const dir = snapshot(label, label === "after" && afterRev ? afterRev : rev);
+    if (label === "after" && !afterRev) copyFileSync(resolve("proofs/maurinight/route.proposed.ts"), join(dir, "src/app/api/guide/route.ts"));
     stats.calls = 0; stats.bytesIn = 0;
     const t = performance.now();
     // async: the fake model lives in THIS process, so the event loop must stay free to answer it
@@ -84,7 +85,7 @@ try {
 
 const { before: b, after: a } = result;
 const pct = (x, y) => (x ? `${Math.round((1 - y / x) * 100)} %` : "-");
-console.log(`Musée 2046 guide, ${rev}: real route + real SDK, fake model. Scenario: 10 judges × the 3 /copilote questions + 20 visitors × «Qu'est-ce que je vois ici ?»\n`);
+console.log(`Musée 2046 guide, ${rev} → ${afterRev ?? "route.proposed.ts"}: real route + real SDK, fake model. Scenario: 10 judges × the 3 /copilote questions + 20 visitors × «Qu'est-ce que je vois ici ?»\n`);
 console.log("| Measure | Before | After | Saved |\n|---|---|---|---|");
 console.log(`| Questions asked | ${b.requests} | ${a.requests} | |`);
 console.log(`| Model calls (counted by the fake API) | ${b.modelCalls} | ${a.modelCalls} | **${pct(b.modelCalls, a.modelCalls)}** |`);
