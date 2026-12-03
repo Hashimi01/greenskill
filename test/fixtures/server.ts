@@ -1,4 +1,4 @@
-// Fixture: hidden N+1 behind a helper, file read per request, no compression, static without cache.
+// Fixture: hidden N+1 behind a helper, file read per request, uncompressed responses, static without cache.
 import { Hono } from "hono";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { readFileSync } from "node:fs";
