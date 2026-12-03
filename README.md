@@ -45,6 +45,7 @@ In Claude Code, type `/greenskill-analyser src` or write «réduis la consommati
 | `skills/greenskill-analyser/scripts/optimize-images.mjs` | Converts images to AVIF/WebP at display width, without overwriting the originals |
 | `sample/` | Deliberately wasteful script and web page (`before/`), their fixed versions (`after/`), and `demo.mjs` that measures both |
 | [SAMPLE-REPORT.md](SAMPLE-REPORT.md) | Measured report on the sample |
-| `APP-REPORT.md` | Measured report on our museum (maurinight/app), to come at the end of the night |
+| [APP-REPORT.md](APP-REPORT.md) | Read-only run on the national project: grandline (N+1 21 → 2 queries, −71 % transfer) and maurinight |
+| `proofs/` | Benchmarks behind APP-REPORT (read-only, temporary database) |
 
 `scan.mjs` needs nothing. Only `measure` and `optimize-images` need `playwright` and `sharp`.
