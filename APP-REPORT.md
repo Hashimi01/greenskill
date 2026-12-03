@@ -9,7 +9,29 @@ GreenSkill was run **read-only** on the code of both teams. Fixes are **proposal
 
 ---
 
-## grandline/app: measured gains
+## grandline/app: FINAL result after the owner applied the fixes
+
+b5 applied the 4 proposals as `green:` commits: `5f5a475`, `bfc3020`, `c0c2b2a`, `5eaf0ce`; `tsc` passes. Then GreenSkill measured both versions **the same way**. For each, a snapshot of grandline's history (`git archive`, nothing written to their repo) is started on a fresh temporary database with 20 open exhibitions created through the public API, and queried over real HTTP like a browser (`Accept-Encoding: br, gzip`).
+
+| `58d1845` (before `green:`) → `5eaf0ce` (after) | Before | After | Saved |
+|---|---|---|---|
+| `/` (HTML) on the wire | 8.3 KB | 2.9 KB | **65 %** |
+| `/assets/app.js` on the wire | 23.4 KB | 7.4 KB | **68 %** |
+| `/assets/app.css` on the wire | 26.9 KB | 6.5 KB | **76 %** |
+| `/api/exhibitions` (JSON) on the wire | 44.9 KB | 3.6 KB | **92 %** |
+| **First visit + exhibitions, total** | **103.5 KB** | **20.3 KB** | **80 %** |
+| **Repeat visit: assets downloaded again** | **50.3 KB** | **0 KB** (`Cache-Control: public, max-age=3600`) | **100 %** |
+| SQL queries per `GET /api/exhibitions` | 21 | 2 | **90 %** |
+| SQL queries per `curate()` with 12 items (id check) | 12 | 1 | **92 %** |
+| Disk reads per page view (`index.html`) | 1 | 0 | **100 %** |
+| CO2e per first visit (estimate*) | 0.016 g | 0.003 g | 80 % |
+
+**What we do not claim:** the server time of `/api/exhibitions` over HTTP. Across 3 runs, the SQL fix alone saves 4 to 34 %: that is inside the noise, because HTTP and JSON cost more than the 19 queries we removed. Measured in-process (table below), the SQL fix saves 50 %. On localhost, gzip adds 1 to 3 ms of CPU per JSON response. That trade is worth it on any real network: the 41.3 KB saved on this response alone are about 34 ms on a 10 Mbit/s 4G link.
+
+Proof: `node proofs/grandline/bench-http.mjs ../../grandline/app 58d1845 5eaf0ce` (output in `proofs/grandline/http-before-after.txt`).
+*Estimate, not a measurement: bytes × Sustainable Web Design v4 (CO2.js, about 148 g CO2e/GB). At 10 000 first visits that is about 160 g → 30 g CO2e.
+
+## grandline/app: the proposals as sent (measured before they were applied)
 
 ### 1. N+1 on `GET /api/exhibitions` (high)
 `listExhibitions()` → `rows.map(toExhibition)`, and each `toExhibition` runs its own query. That makes 1 + N queries, and every call recompiles each statement with `prepare`.

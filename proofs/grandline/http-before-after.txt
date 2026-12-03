@@ -1,0 +1,15 @@
+grandline over HTTP: 58d1845 (before green:) vs 5eaf0ce (after), fresh temp DB, 20 open exhibitions
+
+| Measure | Before | After | Saved |
+|---|---|---|---|
+| / bytes on the wire | 8.3 KB | 2.9 KB (gzip) | **65 %** |
+| /assets/app.js bytes on the wire | 23.4 KB | 7.4 KB (gzip) | **68 %** |
+| /assets/app.css bytes on the wire | 26.9 KB | 6.5 KB (gzip) | **76 %** |
+| /api/exhibitions bytes on the wire | 44.9 KB | 3.6 KB (gzip) | **92 %** |
+| First visit + /api/exhibitions, total | 103.5 KB | 20.3 KB | **80 %** |
+| Repeat visit: assets downloaded again | 50.3 KB | 0.0 KB (Cache-Control: public, max-age=3600) | **100 %** |
+| GET /api/exhibitions server time, uncompressed (SQL fix alone) | 10.27 ms | 6.81 ms | **34 %** |
+| GET /api/exhibitions time when the client asks for gzip, localhost | 7.13 ms | 8.83 ms | **-24 %** |
+
+On localhost the network costs nothing, so the gzip row shows only the CPU that compression costs.
+On a real 4G link (about 10 Mbit/s), the 41.3 KB saved on /api/exhibitions alone are worth about 34 ms.
