@@ -4,3 +4,4 @@ sample/web/before/img/
 sample/web/after/img/
 dist/
 skill-benchmark/iteration-1/*/*/outputs/node_modules/
+.snap-*/

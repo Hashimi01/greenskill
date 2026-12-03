@@ -4,13 +4,15 @@
 // Run under the machine-wide heavy-job lock. Usage (from maurinight/greenskill):
 //   node proofs/maurinight/bench-pages.mjs ../app f77ff32 proofs/maurinight/pages-f77ff32.json
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 
 const [app = "../app", rev = "HEAD", out = `proofs/maurinight/pages-${rev}.json`] = process.argv.slice(2);
 const appAbs = resolve(app);
-const work = mkdtempSync(join(tmpdir(), "greenskill-mn-"));
+// The snapshot lives in GreenSkill's own folder (gitignored .snap-*), on the same drive as the app, so that a
+// turbopack.root covering both the snapshot and the app's node_modules can be set (Turbopack refuses a
+// node_modules junction that leaves its root). turbopack.root changes file resolution only, not the output.
+const work = mkdtempSync(resolve(".snap-"));
 const PORT = 4401;
 const PAGES = ["/", "/salles/sante", "/visite/vaccin-hpv", "/copilote"];
 
@@ -19,6 +21,10 @@ execFileSync("git", ["-C", appAbs, "archive", "--prefix", "app/", "-o", join(wor
 execFileSync("tar", ["-xf", "app.tar"], { cwd: work });
 symlinkSync(join(appAbs, "node_modules"), join(dir, "node_modules"), "junction"); // their deps, read-only
 const next = join(appAbs, "node_modules", "next", "dist", "bin", "next");
+const cfg = join(dir, "next.config.ts");
+const root = dirname(appAbs).replaceAll("\\", "/");
+writeFileSync(cfg, readFileSync(cfg, "utf8").replace(/const nextConfig: NextConfig = \{/, `$&
+  turbopack: { root: ${JSON.stringify(root)} },`));
 
 let server;
 try {
