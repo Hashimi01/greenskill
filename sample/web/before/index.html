@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée 2046 (wasteful)</title>
+<style>body{margin:0;background:#111;color:#eee;font:16px system-ui}ul{display:grid;gap:16px;padding:16px;list-style:none}img{width:100%;max-width:320px}</style>
+</head>
+<body>
+<h1>Musée 2046</h1>
+<ul id="list"></ul>
+<p>Visiteurs en ce moment : <span id="v">-</span></p>
+<script>
+// DELIBERATELY WASTEFUL
+async function load() {
+  let items = [];
+  for (let id = 1; id <= 8; id++) {
+    const e = await (await fetch("/api/exhibits/" + id)).json();     // network-in-loop, sequential
+    items = [...items, JSON.parse(JSON.stringify(e))];               // copy-in-loop + deep clone
+    const list = document.getElementById("list");                    // dom-query-in-loop
+    list.innerHTML = items.map((x) =>                                // full re-render at each step
+      `<li><img src="/img/${x.id}.png" alt="${x.title}"><h2>${x.title} (${x.year})</h2><p>${x.text}</p></li>`).join("");
+  }
+}
+load();
+setInterval(() => fetch("/api/visitors").then((r) => r.json()).then((d) => (document.getElementById("v").textContent = d.now)), 500); // polling
+</script>
+</body>
+</html>

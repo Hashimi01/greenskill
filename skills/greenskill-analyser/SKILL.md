@@ -17,7 +17,7 @@ The scripts below sit next to this file, in `scripts/`. Run them with `node <thi
 ### 1. Measure before (baseline)
 - Web app (Next.js or other): build it (`npm run build`), start it (`npm start`), then
   `node scripts/measure.mjs --app <app> --url http://localhost:3000 --pages /,/<page2> --out greenskill-before.json`
-  It records JS/CSS bundle size (raw + gzip), images in `public/`, and for each page on a cold-cache mobile Chromium: request count, bytes transferred, load event, LCP, DOM size (median of 3 runs).
+  It records JS/CSS bundle size (raw + gzip), images in `public/`, and for each page on a cold-cache mobile Chromium: requests and bytes during a fixed window after load (`--window 5000`, so polling and lazy loads count), LCP and DOM size (median of 3 runs).
 - Script or server code: write a small benchmark that runs the code on realistic input and counts requests, wall time and file reads (see `sample/bench.mjs` in the GreenSkill repo for the pattern). Keep it: it is also the proof that output is unchanged.
 
 ### 2. Detect

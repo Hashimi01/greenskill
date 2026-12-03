@@ -1,35 +1,46 @@
 # GreenSkill report: deliberately wasteful sample
 
-**Verdict:** building the museum tour went from 80 HTTP requests to 2, and from 3.8 s to 0.1 s. Disk reads dropped from 40 to 0, and the hall image from 3.8 MB to 97 KB. The output is identical.
+**Verdict:** the museum tour script went from 80 HTTP requests to 2 and from 3.9 s to 0.1 s, with identical output. The gallery page went from 35.5 MB to 227 KB, and its LCP from 508 ms to 128 ms.
 
-The sample lives in `sample/before/` (wasteful) and `sample/after/` (fixed by the skill). Reproduce it with `npm run demo`.
+The wasteful code is in `before/` and the version the skill fixed is in `after/`. Reproduce everything with `npm run demo` (45 s).
 
-## Before / after (measured)
+## 1. Tour script: `sample/before/build-tour.mjs` → `sample/after/build-tour.mjs`
 
 | Measure (average of 3 runs, 40 exhibits, local API with 30 ms latency) | Before | After | Saved |
 |---|---|---|---|
 | HTTP requests | 80 | 2 | **98 %** |
-| Wall time | 3828 ms | 108 ms | **97 %** |
+| Wall time | 3854 ms | 91 ms | **98 %** |
 | File reads | 40 | 0 | **100 %** |
 | Data transferred | 81.5 KB | 80.7 KB | 1 % |
-| Hall image (`hall.png` → `hall.avif`, 1200 px wide) | 3839 KB | 97 KB | **97 %** |
 | Scanner findings | 19 (6 high) | 0 | **100 %** |
 
-The output is checked with `deepStrictEqual` on every run. Data transferred barely moves because the same exhibits are still needed: the gain comes from fewer round-trips, not fewer bytes.
+The output is checked with `deepStrictEqual` on every run. Data transferred barely moves because the same exhibits are still needed: the gain comes from fewer round-trips.
+
+## 2. Gallery page: `sample/web/before/` → `sample/web/after/`
+
+| Measure (headless Chromium, 390 px, cold cache, median of 3) | Before | After | Saved |
+|---|---|---|---|
+| Bytes transferred | 35 556 KB | 227 KB | **99 %** |
+| Requests in the first 3 s | 23 | 11 | **52 %** |
+| LCP | 508 ms | 128 ms | **75 %** |
+| Scanner findings | 15 (9 high) | 0 | **100 %** |
+
+Measured on a local server: on a mobile network, 35 MB takes over 30 s to download, so the real gap is far larger. The images are synthetic but detailed (600 shapes + grain each), so their compression figures are realistic.
 
 ## Fixes, most impactful first
 
 | # | Rule | Before | After |
 |---|---|---|---|
-| 1 | `network-in-loop` | `await fetch('/exhibits/' + id)` × 40, one after another | One `GET /exhibits?ids=1,…,40` |
-| 2 | `n-plus-1-query` | `fetch('/rooms/' + roomId)` × 40 for 5 distinct rooms | Deduplicate with `Set`, one `GET /rooms?ids=…` |
-| 3 | `sync-io-in-loop` + `repeated-parse-in-loop` | `JSON.parse(readFileSync(labels.json))` × 40 | Read once at module load |
-| 4 | `deep-clone-json` + `copy-in-loop` | `JSON.parse(JSON.stringify(exhibit))`, `tour = [...tour, stop]` (O(n²)) | Destructure only the needed fields, `push` |
-| 5 | `effect-without-deps` | `useEffect(() => fetch…)` with no deps: refetches after every render | Server Component, data fetched once on the server |
-| 6 | `interval-polling` | `setInterval(fetch('/api/visitors'), 1000)` | Removed (no user need); if needed, use SSE or pause on `visibilitychange` |
-| 7 | `heavy-import` | `import _ from "lodash"` for one sort | Native `toSorted` |
-| 8 | `raw-img-tag` + `heavy-image` | `<img src=".png">` at 3.8 MB | `next/image` with `width`/`height`/`sizes` + AVIF |
-| 9 | `inline-object-prop` | `style={{ … }}` re-created on each render | Hoisted constant |
+| 1 | `heavy-image` | 8 PNG at 1600 px, 4.4 MB each, shown at 320 px | AVIF at 640 px, about 28 KB each (`optimize-images.mjs`), `width`/`height`, `loading="lazy"` below the fold |
+| 2 | `network-in-loop` | `await fetch('/exhibits/' + id)` for each id, one after another | One `GET /exhibits?ids=1,…,40` |
+| 3 | `n-plus-1-query` | `fetch('/rooms/' + roomId)` 40 times for 5 distinct rooms | Deduplicate with `Set`, one `GET /rooms?ids=…` |
+| 4 | `interval-polling` | `setInterval(fetch('/api/visitors'), 500)` | Every 30 s, and only while the tab is visible |
+| 5 | `sync-io-in-loop` + `repeated-parse-in-loop` | `JSON.parse(readFileSync(labels.json))` 40 times | Read once at module load |
+| 6 | `deep-clone-json` + `copy-in-loop` | `JSON.parse(JSON.stringify(x))`, `list = [...list, x]` (O(n²)) | Keep only the needed fields, `push` |
+| 7 | `dom-query-in-loop` + full re-render | `innerHTML` rebuilt after each of the 8 requests | One render after one request |
+| 8 | `effect-without-deps` | `useEffect(() => fetch…)` with no deps: refetches after every render | Server Component, data fetched once on the server |
+| 9 | `heavy-import` | `import _ from "lodash"` for one sort | Native `toSorted` |
+| 10 | `inline-object-prop` | `style={{ … }}` re-created on each render | Hoisted constant |
 
 ## Not fixed
-None in the sample. In real code, the skill lists false positives here (for example a loop over 3 fixed items) with the reason.
+Nothing in the sample. In real code, this section lists the false positives (for example a loop over 3 fixed items) and the reason each one is not a problem.

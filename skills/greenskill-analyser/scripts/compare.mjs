@@ -13,10 +13,9 @@ const rows = [
 ];
 for (const p of Object.keys(b.web)) {
   if (typeof b.web[p] !== "object" || !a.web[p]) continue;
-  rows.push([`${p} requests`, b.web[p].requests, a.web[p].requests, String]);
-  rows.push([`${p} transferred`, b.web[p].bytes, a.web[p].bytes, kb]);
-  rows.push([`${p} load event`, b.web[p].load, a.web[p].load, (n) => `${n} ms`]);
+  rows.push([`${p} requests (window)`, b.web[p].requests, a.web[p].requests, String]);
+  rows.push([`${p} transferred (window)`, b.web[p].bytes, a.web[p].bytes, kb]);
   rows.push([`${p} LCP`, b.web[p].lcp, a.web[p].lcp, (n) => `${n} ms`]);
 }
 console.log("| Measure | Before | After | Saved |\n|---|---|---|---|");
-for (const [k, x, y, f] of rows) console.log(`| ${k} | ${f(x)} | ${f(y)} | **${pct(x, y)}** |`);
+for (const [k, x, y, f] of rows.filter(([, x, y]) => x || y)) console.log(`| ${k} | ${f(x)} | ${f(y)} | **${pct(x, y)}** |`);

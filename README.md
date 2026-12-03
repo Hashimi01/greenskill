@@ -10,10 +10,19 @@ It is triggered by `/greenskill-analyser` or by a sentence such as **«réduis l
 
 ```bash
 cd greenskill
-npm run demo            # scan the wasteful sample, scan the fixed one, measure both
+npm i && npx playwright install chromium-headless-shell   # first time only
+npm run demo                                               # about 45 s
 ```
 
-Expected result: 19 findings → 0, and 80 HTTP requests → 2, 3.8 s → 0.1 s, with identical output (see [SAMPLE-REPORT.md](SAMPLE-REPORT.md)).
+You get three short tables:
+
+| Measured on the wasteful sample | Before | After |
+|---|---|---|
+| Scanner findings | 34 | **0** |
+| Tour script: requests / time | 80 / 3.9 s | **2 / 0.1 s** (same output) |
+| Gallery page: bytes / LCP | 35.5 MB / 508 ms | **227 KB / 128 ms** |
+
+Details: [SAMPLE-REPORT.md](SAMPLE-REPORT.md).
 
 Then use the skill in Claude Code, from any project:
 
@@ -34,8 +43,8 @@ In Claude Code, type `/greenskill-analyser src` or write «réduis la consommati
 | `skills/greenskill-analyser/scripts/measure.mjs` | Measures a Next.js app: bundle JS/CSS (raw + gzip), images, and per page the requests, bytes, load time, LCP (headless Chromium, cold cache, mobile) |
 | `skills/greenskill-analyser/scripts/compare.mjs` | Before/after table from two measurements |
 | `skills/greenskill-analyser/scripts/optimize-images.mjs` | Converts images to AVIF/WebP at display width, without overwriting the originals |
-| `sample/` | Deliberately wasteful code (`before/`), its fixed version (`after/`), and a benchmark (`bench.mjs`) |
+| `sample/` | Deliberately wasteful script and web page (`before/`), their fixed versions (`after/`), and `demo.mjs` that measures both |
 | [SAMPLE-REPORT.md](SAMPLE-REPORT.md) | Measured report on the sample |
-| [APP-REPORT.md](APP-REPORT.md) | Measured report on our museum (maurinight/app) |
+| `APP-REPORT.md` | Measured report on our museum (maurinight/app), to come at the end of the night |
 
-`npm i` installs `playwright` and `sharp`, which only `measure` and `optimize-images` need. Run `npx playwright install chromium-headless-shell` once.
+`scan.mjs` needs nothing. Only `measure` and `optimize-images` need `playwright` and `sharp`.

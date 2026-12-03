@@ -2,7 +2,7 @@
 // GreenSkill measurements for a Next.js app (or any site).
 // Usage: node scripts/measure.mjs --app ../app --url http://localhost:3000 [--pages /,/salle/espace] [--out before.json]
 // - bundle: sums .next/static JS + CSS (raw and gzip) after `next build`
-// - web: loads each page in headless Chromium (cold cache), counts requests, bytes, load time, LCP
+// - web: loads each page in headless Chromium (cold cache, 390 px), counts requests and bytes during a 5 s window, load time, LCP
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -13,6 +13,7 @@ const url = arg("--url", null);
 const pages = arg("--pages", "/").split(",");
 const out = arg("--out", null);
 const RUNS = Number(arg("--runs", "3"));
+const WINDOW_MS = Number(arg("--window", "5000"));
 
 function walk(d, acc = []) {
   if (!existsSync(d)) return acc;
@@ -23,7 +24,7 @@ function bundle() {
   const files = walk(join(app, ".next", "static"));
   const pick = (ext) => files.filter((f) => extname(f) === ext);
   const size = (list) => list.reduce((s, f) => { const b = readFileSync(f); s.raw += b.length; s.gzip += gzipSync(b).length; return s; }, { raw: 0, gzip: 0 });
-  const imgs = walk(join(app, "public")).filter((f) => /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(f));
+  const imgs = walk(existsSync(join(app, "public")) ? join(app, "public") : app).filter((f) => /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(f));
   return {
     js: { files: pick(".js").length, ...size(pick(".js")) },
     css: { files: pick(".css").length, ...size(pick(".css")) },
@@ -47,8 +48,9 @@ async function web() {
       cdp.on("Network.requestWillBeSent", () => requests++);
       cdp.on("Network.loadingFinished", (e) => (bytes += e.encodedDataLength));
       const t = Date.now();
-      await page.goto(url + path, { waitUntil: "networkidle" });
+      await page.goto(url + path, { waitUntil: "load" });
       const loadMs = Date.now() - t;
+      await page.waitForTimeout(WINDOW_MS); // fixed window: also counts polling and lazy requests
       const perf = await page.evaluate(() => new Promise((ok) => {
         let lcp = 0;
         new PerformanceObserver((l) => { for (const e of l.getEntries()) lcp = e.startTime; }).observe({ type: "largest-contentful-paint", buffered: true });

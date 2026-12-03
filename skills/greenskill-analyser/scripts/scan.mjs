@@ -11,7 +11,7 @@ const asJson = args.includes("--json");
 const outIdx = args.indexOf("--out");
 const outFile = outIdx >= 0 ? args[outIdx + 1] : null;
 
-const CODE = new Set([".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"]);
+const CODE = new Set([".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".html", ".vue", ".svelte"]);
 const IMG = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".avif", ".svg"]);
 const SKIP = new Set(["node_modules", ".next", ".git", "dist", "build", "out", ".vercel", "coverage", ".turbo"]);
 const IMG_LIMIT = 200 * 1024; // 200 KB
@@ -87,7 +87,7 @@ const RULES_ANYWHERE = [
     why: "New object/array literal on every render breaks memo and re-renders children: hoist constants." },
   { rule: "use-client-heavy", sev: "low", re: /^["']use client["']/gm,
     why: "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only." },
-  { rule: "raw-img-tag", sev: "medium", re: /<img\s/g,
+  { rule: "raw-img-tag", sev: "medium", re: /<img\s(?![^>]*\b(loading|width)=)/g,
     why: "Raw <img>: no lazy loading, no resizing, no modern format. Use next/image (or loading=\"lazy\" + width/height + srcset)." },
   { rule: "heavy-import", sev: "medium", re: /import\s+(\*\s+as\s+\w+|\w+)\s+from\s+["'](lodash|moment|date-fns|rxjs|three|chart\.js|@mui\/icons-material|lucide-react\/dist\/esm\/icons)["']/g,
     why: "Whole-library import inflates the bundle: import the single function/icon, or use a native API." },

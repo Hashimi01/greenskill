@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée 2046 (GreenSkill)</title>
+<style>body{margin:0;background:#111;color:#eee;font:16px system-ui}ul{display:grid;gap:16px;padding:16px;list-style:none}img{width:100%;max-width:320px;height:auto}</style>
+</head>
+<body>
+<h1>Musée 2046</h1>
+<ul id="list"></ul>
+<p>Visiteurs en ce moment : <span id="v">-</span></p>
+<script>
+// FIXED by GreenSkill: one batched request, one render, light lazy images, polling only when visible and every 30 s
+const ids = [1, 2, 3, 4, 5, 6, 7, 8];
+fetch("/api/exhibits?ids=" + ids.join(",")).then((r) => r.json()).then((items) => {
+  document.getElementById("list").innerHTML = items.map((x, i) =>
+    `<li><img src="/img/${x.id}.avif" alt="${x.title}" width="640" height="400" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'}><h2>${x.title} (${x.year})</h2><p>${x.text}</p></li>`).join("");
+});
+const visitors = document.getElementById("v");
+const poll = () => document.visibilityState === "visible" && fetch("/api/visitors").then((r) => r.json()).then((d) => (visitors.textContent = d.now));
+poll();
+setInterval(poll, 30000);
+</script>
+</body>
+</html>

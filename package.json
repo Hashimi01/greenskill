@@ -5,7 +5,7 @@
   "description": "GreenSkill: an AI skill that finds and fixes resource-hungry code, with measured before/after.",
   "scripts": {
     "scan": "node skills/greenskill-analyser/scripts/scan.mjs",
-    "demo": "node skills/greenskill-analyser/scripts/scan.mjs sample/before && node skills/greenskill-analyser/scripts/scan.mjs sample/after && node --expose-gc sample/bench.mjs",
+    "demo": "node sample/demo.mjs",
     "measure": "node skills/greenskill-analyser/scripts/measure.mjs"
   },
   "devDependencies": {
