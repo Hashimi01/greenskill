@@ -5,6 +5,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+(await import("../sample/make-hall.mjs")).makeHall(); // heavy sample image, generated (not in git)
 const scan = (dir) => JSON.parse(execFileSync(process.execPath, [here("../skills/greenskill-analyser/scripts/scan.mjs"), here(dir), "--json"], { encoding: "utf8" })).findings;
 const rules = (f) => new Set(f.map((x) => x.rule));
 

@@ -4,6 +4,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+(await import("./make-hall.mjs")).makeHall(); // the heavy sample image is generated, not stored in git
 const S = here("../skills/greenskill-analyser/scripts/");
 const node = (args, opts = {}) => execFileSync(process.execPath, args, { encoding: "utf8", ...opts });
 const findings = (dir) => node([S + "scan.mjs", here(dir)]).split("\n")[2].replace(/\*\*/g, "").replace(/ files scanned\. /, " files, ");

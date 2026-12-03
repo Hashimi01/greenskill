@@ -5,3 +5,4 @@ sample/web/after/img/
 dist/
 skill-benchmark/iteration-1/*/*/outputs/node_modules/
 .snap-*/
+sample/before/hall.png
