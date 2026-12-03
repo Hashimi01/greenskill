@@ -1,0 +1,6 @@
+{
+  "name": "greenskill",
+  "version": "1.0.0",
+  "description": "Find and fix resource-hungry code (network calls in loops, N+1, repeated I/O, memory copies, heavy images, re-renders, big bundles), with measured before/after.",
+  "author": { "name": "Team maurinight, Nuit de l'Info 2026" }
+}

@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+// GreenSkill scanner: static, zero-dependency detection of resource-hungry code.
+// Usage: node scan.mjs <dir> [--json] [--out report.md]
+// It only reads files. Fixes are proposed by the skill (SKILL.md), never written here.
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { join, relative, extname } from "node:path";
+
+const args = process.argv.slice(2);
+const root = args.find((a) => !a.startsWith("--")) ?? ".";
+const asJson = args.includes("--json");
+const outIdx = args.indexOf("--out");
+const outFile = outIdx >= 0 ? args[outIdx + 1] : null;
+
+const CODE = new Set([".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"]);
+const IMG = new Set([".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".avif", ".svg"]);
+const SKIP = new Set(["node_modules", ".next", ".git", "dist", "build", "out", ".vercel", "coverage", ".turbo"]);
+const IMG_LIMIT = 200 * 1024; // 200 KB
+const SVG_LIMIT = 50 * 1024;
+
+const findings = [];
+const seen = new Set();
+const add = (rule, severity, file, line, snippet, why) =>
+  !seen.has(`${rule}|${file}|${line}`) && seen.add(`${rule}|${file}|${line}`) && findings.push({ rule, severity, file, line, snippet: snippet.trim().slice(0, 140), why });
+
+function walk(dir, files = []) {
+  for (const name of readdirSync(dir)) {
+    if (SKIP.has(name)) continue;
+    const p = join(dir, name);
+    const s = statSync(p);
+    if (s.isDirectory()) walk(p, files);
+    else files.push({ path: p, size: s.size });
+  }
+  return files;
+}
+
+// Line ranges of loop bodies, found by brace matching after a loop header.
+const LOOP_HEAD = /\b(for\s*\(|while\s*\(|do\s*\{|\.(forEach|map|flatMap|filter|reduce|some|every)\s*\()/g;
+function loopRanges(src) {
+  const ranges = [];
+  for (const m of src.matchAll(LOOP_HEAD)) {
+    let i = src.indexOf("{", m.index);
+    if (i < 0) continue;
+    // for array callbacks without braces (x => fetch(x)), take the rest of the line
+    const nl = src.indexOf("\n", m.index);
+    if (nl >= 0 && i > nl && !m[0].startsWith("for") && !m[0].startsWith("while")) {
+      ranges.push([m.index, nl]);
+      continue;
+    }
+    let depth = 0, j = i;
+    for (; j < src.length; j++) {
+      if (src[j] === "{") depth++;
+      else if (src[j] === "}" && --depth === 0) break;
+    }
+    ranges.push([m.index, j]);
+  }
+  return ranges;
+}
+const lineOf = (src, idx) => src.slice(0, idx).split("\n").length;
+const lineText = (src, idx) => src.split("\n")[lineOf(src, idx) - 1] ?? "";
+const inside = (ranges, idx) => ranges.some(([a, b]) => idx > a && idx <= b);
+
+const RULES_IN_LOOP = [
+  { rule: "network-in-loop", sev: "high", re: /\b(fetch|axios(\.\w+)?|got|ky|request)\s*\(/g,
+    why: "One network round-trip per iteration: batch into one request, or Promise.all with a limit, or cache." },
+  { rule: "n-plus-1-query", sev: "high", re: /\b(prisma\.\w+\.\w+|db\.(get|all|run|query|prepare)|\.query|\.findOne|\.findUnique|\.findFirst|knex\(|sql`)\s*[\(`]/g,
+    why: "N+1 queries: one DB query per item. Use a single IN (...) / JOIN / findMany({ where: { id: { in } } })." },
+  { rule: "sync-io-in-loop", sev: "high", re: /\b(readFileSync|writeFileSync|existsSync|statSync|readdirSync|appendFileSync)\s*\(/g,
+    why: "Repeated blocking disk I/O: read once before the loop, keep in memory, write once after." },
+  { rule: "repeated-parse-in-loop", sev: "medium", re: /\b(JSON\.parse|JSON\.stringify|structuredClone|new RegExp|localStorage\.(getItem|setItem))\s*\(/g,
+    why: "Re-parsing / re-serialising on every iteration: hoist it out of the loop." },
+  { rule: "copy-in-loop", sev: "medium", re: /(\[\s*\.\.\.\w+[^\]]*\]|\{\s*\.\.\.\w+[^}]*\}|\.concat\(|\.slice\(\s*\))/g,
+    why: "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once." },
+  { rule: "dom-query-in-loop", sev: "low", re: /\bdocument\.(querySelector(All)?|getElementById)\s*\(/g,
+    why: "DOM lookup per iteration: query once and reuse the reference." },
+];
+
+const RULES_ANYWHERE = [
+  { rule: "deep-clone-json", sev: "medium", re: /JSON\.parse\(\s*JSON\.stringify\(/g,
+    why: "Full serialise + parse to copy: avoid the copy, or use structuredClone only where mutation happens." },
+  { rule: "await-in-sequence", sev: "medium", re: /for\s*\(\s*(const|let)\s+\w+\s+of[^)]*\)\s*\{[^}]*\bawait\b/g,
+    why: "Independent awaits run one after another: Promise.all (with a concurrency limit) cuts wall time." },
+  { rule: "effect-without-deps", sev: "high", re: /useEffect\(\s*(async\s*)?\(\s*\)\s*=>\s*\{[\s\S]*?\}\s*\)\s*;/g,
+    why: "useEffect without a dependency array runs after every render: add [] or the real deps." },
+  { rule: "fetch-in-effect-no-cache", sev: "low", re: /useEffect\([\s\S]{0,200}?\bfetch\(/g,
+    why: "Client fetch on mount: prefer a Server Component / static data, or cache (SWR, revalidate)." },
+  { rule: "inline-object-prop", sev: "low", re: /\bstyle=\{\{|\b\w+=\{\[\s*[^\]]+\]\}/g,
+    why: "New object/array literal on every render breaks memo and re-renders children: hoist constants." },
+  { rule: "use-client-heavy", sev: "low", re: /^["']use client["']/gm,
+    why: "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only." },
+  { rule: "raw-img-tag", sev: "medium", re: /<img\s/g,
+    why: "Raw <img>: no lazy loading, no resizing, no modern format. Use next/image (or loading=\"lazy\" + width/height + srcset)." },
+  { rule: "heavy-import", sev: "medium", re: /import\s+(\*\s+as\s+\w+|\w+)\s+from\s+["'](lodash|moment|date-fns|rxjs|three|chart\.js|@mui\/icons-material|lucide-react\/dist\/esm\/icons)["']/g,
+    why: "Whole-library import inflates the bundle: import the single function/icon, or use a native API." },
+  { rule: "interval-polling", sev: "medium", re: /setInterval\(\s*[\s\S]{0,120}?fetch\(/g,
+    why: "Polling the network on a timer wakes CPU + radio forever: use events, SSE, or a longer, visibility-aware interval." },
+  { rule: "console-in-prod", sev: "low", re: /console\.(log|debug)\(/g,
+    why: "Debug logging costs CPU and I/O in production: remove or guard." },
+];
+
+const files = walk(root);
+for (const f of files) {
+  const ext = extname(f.path).toLowerCase();
+  const rel = relative(root, f.path).replaceAll("\\", "/");
+  if (IMG.has(ext) && !rel.startsWith("greenskill-ignore")) {
+    const limit = ext === ".svg" ? SVG_LIMIT : IMG_LIMIT;
+    if (f.size > limit)
+      add("heavy-image", "high", rel, 0, `${(f.size / 1024).toFixed(0)} KB`,
+        `Image over ${limit / 1024} KB: convert to AVIF/WebP, resize to its display width, lazy-load.`);
+    else if ([".png", ".jpg", ".jpeg", ".gif", ".bmp"].includes(ext) && f.size > 60 * 1024)
+      add("legacy-image-format", "low", rel, 0, `${(f.size / 1024).toFixed(0)} KB ${ext}`,
+        "Legacy format: AVIF/WebP is usually 30-60 % lighter.");
+    continue;
+  }
+  if (!CODE.has(ext)) continue;
+  const src = readFileSync(f.path, "utf8");
+  const loops = loopRanges(src);
+  for (const r of RULES_IN_LOOP)
+    for (const m of src.matchAll(r.re))
+      if (inside(loops, m.index)) add(r.rule, r.sev, rel, lineOf(src, m.index), lineText(src, m.index), r.why);
+  for (const r of RULES_ANYWHERE)
+    for (const m of src.matchAll(r.re)) {
+      if (r.rule === "effect-without-deps" && /\}\s*,\s*\[/.test(m[0])) continue;
+      add(r.rule, r.sev, rel, lineOf(src, m.index), lineText(src, m.index), r.why);
+    }
+  if (src.length > 40_000)
+    add("huge-module", "low", rel, 0, `${(src.length / 1024).toFixed(0)} KB source`,
+      "Very large module: split it, lazy-load with dynamic import() where it is not needed at first paint.");
+}
+
+// Large JSON/data bundled into the client
+for (const f of files) {
+  const rel = relative(root, f.path).replaceAll("\\", "/");
+  if (extname(f.path) === ".json" && f.size > 100 * 1024 && !/package(-lock)?\.json$/.test(rel))
+    add("big-data-file", "medium", rel, 0, `${(f.size / 1024).toFixed(0)} KB`,
+      "Large data file: if a client component imports it, it ships in the bundle. Load it server-side or paginate.");
+}
+
+const order = { high: 0, medium: 1, low: 2 };
+findings.sort((a, b) => order[a.severity] - order[b.severity] || a.file.localeCompare(b.file) || a.line - b.line);
+const count = (s) => findings.filter((f) => f.severity === s).length;
+
+if (asJson) {
+  process.stdout.write(JSON.stringify({ root, files: files.length, findings }, null, 2));
+} else {
+  const md = [
+    `# GreenSkill scan: ${root}`,
+    "",
+    `${files.length} files scanned. **${findings.length} findings**: ${count("high")} high, ${count("medium")} medium, ${count("low")} low.`,
+    "",
+    "| Severity | Rule | Where | Code | Why it costs |",
+    "|---|---|---|---|---|",
+    ...findings.map((f) =>
+      `| ${f.severity} | \`${f.rule}\` | ${f.file}${f.line ? ":" + f.line : ""} | \`${f.snippet.replaceAll("|", "\\|").replaceAll("`", "'")}\` | ${f.why} |`),
+    "",
+  ].join("\n");
+  if (outFile) writeFileSync(outFile, md);
+  process.stdout.write(md);
+}
+process.exitCode = args.includes("--ci") && count("high") > 0 ? 2 : 0; // --ci: fail on high findings
