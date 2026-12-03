@@ -28,15 +28,34 @@ You get three short tables:
 
 Details: [SAMPLE-REPORT.md](SAMPLE-REPORT.md).
 
-Then use the skill in Claude Code, from any project:
+## Installer en 30 s
 
+Replace `<owner>` with the GitHub account that hosts this repo. Pick one of the 3 ways.
+
+**1. Claude Code plugin (recommended).** In Claude Code:
+```
+/plugin install greenskill --marketplace <owner>/greenskill
+```
+On Claude Code older than 2.1.275, use 2 lines instead: `/plugin marketplace add <owner>/greenskill` then `/plugin install greenskill@greenskill`. From a terminal: `claude plugin marketplace add <owner>/greenskill && claude plugin install greenskill@greenskill`.
+
+**2. Copy the skill into your project.** Only the skill folder, no plugin:
 ```bash
-claude --plugin-dir path/to/greenskill        # load GreenSkill as a plugin
-# or copy it as a project skill:
-cp -r path/to/greenskill/skills/greenskill-analyser .claude/skills/
+npx degit <owner>/greenskill/skills/greenskill-analyser .claude/skills/greenskill-analyser
+```
+Without npx (bash):
+```bash
+git clone -q --depth 1 https://github.com/<owner>/greenskill .gs-tmp && mkdir -p .claude/skills && cp -r .gs-tmp/skills/greenskill-analyser .claude/skills/ && rm -rf .gs-tmp
+```
+Without npx (PowerShell):
+```powershell
+git clone -q --depth 1 https://github.com/<owner>/greenskill .gs-tmp; New-Item -ItemType Directory -Force .claude\skills | Out-Null; Copy-Item -Recurse .gs-tmp\skills\greenskill-analyser .claude\skills\; Remove-Item -Recurse -Force .gs-tmp
 ```
 
-In Claude Code, type `/greenskill-analyser src` or write «réduis la consommation de la page d'accueil».
+**3. ZIP (offline).** Unzip `greenskill-skill.zip` (14 KB) and copy `greenskill-analyser/` into `.claude/skills/` (this project) or `~/.claude/skills/` (all your projects). The ZIP is built with `npm run pack` → `dist/greenskill-skill.zip`.
+
+From a local clone, without installing: `claude --plugin-dir path/to/greenskill`.
+
+Then type `/greenskill-analyser src` or write «réduis la consommation de la page d'accueil». The scanner needs only Node 18+. Browser measurements need `npm i -D playwright @tgwf/co2 sharp` in the analysed project.
 
 ## What's inside
 
