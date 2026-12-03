@@ -1,0 +1,155 @@
+{
+  "metadata": {
+    "skill_name": "greenskill-analyser",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-03T22:40:59Z",
+    "evals_run": [
+      "museum-server-hidden-costs"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "museum-server-hidden-costs",
+      "eval_name": "museum-server-hidden-costs",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 357.6,
+        "tokens": 68216,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "GET /api/exhibitions returns exactly the same JSON as the original server, and /, /assets/app.js and /assets/app.css return the same bytes once decoded",
+          "passed": true,
+          "evidence": "decoded bodies equal for /, app.js, app.css; JSON deepStrictEqual: true"
+        },
+        {
+          "text": "One GET /api/exhibitions with 20 exhibitions runs at most 3 SQL statement executions (the original runs 141)",
+          "passed": true,
+          "evidence": "1 SQL executions per GET /api/exhibitions (original 141)"
+        },
+        {
+          "text": "Serving / ten times reads public/index.html from disk at most once",
+          "passed": true,
+          "evidence": "0 disk reads of index.html for 10 GET / (original 10)"
+        },
+        {
+          "text": "When the client sends Accept-Encoding: gzip, the JSON of /api/exhibitions and /assets/app.js are sent compressed (Content-Encoding gzip or br) and are smaller on the wire than the original",
+          "passed": true,
+          "evidence": "JSON br 424 B (orig 40357 B); app.js br 618 B (orig 26719 B)"
+        },
+        {
+          "text": "Responses for /assets/ files carry a Cache-Control header with a max-age greater than 0",
+          "passed": false,
+          "evidence": "Cache-Control on /assets/app.js: «no-cache»"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "museum-server-hidden-costs",
+      "eval_name": "museum-server-hidden-costs",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 377.1,
+        "tokens": 64513,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "GET /api/exhibitions returns exactly the same JSON as the original server, and /, /assets/app.js and /assets/app.css return the same bytes once decoded",
+          "passed": true,
+          "evidence": "decoded bodies equal for /, app.js, app.css; JSON deepStrictEqual: true"
+        },
+        {
+          "text": "One GET /api/exhibitions with 20 exhibitions runs at most 3 SQL statement executions (the original runs 141)",
+          "passed": true,
+          "evidence": "1 SQL executions per GET /api/exhibitions (original 141)"
+        },
+        {
+          "text": "Serving / ten times reads public/index.html from disk at most once",
+          "passed": true,
+          "evidence": "0 disk reads of index.html for 10 GET / (original 10)"
+        },
+        {
+          "text": "When the client sends Accept-Encoding: gzip, the JSON of /api/exhibitions and /assets/app.js are sent compressed (Content-Encoding gzip or br) and are smaller on the wire than the original",
+          "passed": true,
+          "evidence": "JSON br 424 B (orig 40357 B); app.js br 618 B (orig 26719 B)"
+        },
+        {
+          "text": "Responses for /assets/ files carry a Cache-Control header with a max-age greater than 0",
+          "passed": false,
+          "evidence": "Cache-Control on /assets/app.js: «no-cache»"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.8,
+        "stddev": 0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "time_seconds": {
+        "mean": 357.6,
+        "stddev": 0,
+        "min": 357.6,
+        "max": 357.6
+      },
+      "tokens": {
+        "mean": 68216,
+        "stddev": 0,
+        "min": 68216,
+        "max": 68216
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.8,
+        "stddev": 0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "time_seconds": {
+        "mean": 377.1,
+        "stddev": 0,
+        "min": 377.1,
+        "max": 377.1
+      },
+      "tokens": {
+        "mean": 64513,
+        "stddev": 0,
+        "min": 64513,
+        "max": 64513
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": "-19.5",
+      "tokens": "+3703"
+    }
+  },
+  "notes": [
+    "Harder case (N+1 hidden behind 2 helpers, index.html read per request, no compression, no cache): still non-discriminating. Both configurations scored 4/5 with the same measured results (141 → 1 SQL execution, 10 → 0 disk reads, JSON 40 357 → 424 B in brotli).",
+    "Assertion 05 (max-age > 0) failed in BOTH runs for a sound reason: the asset names carry no version hash, so both chose ETag + Cache-Control: no-cache (304, 0 bytes on a repeat visit, never stale). The assertion was too narrow. It is kept as written (no goalpost moving), and the lesson goes into SKILL.md: no-cache + ETag for unhashed names, long max-age/immutable only for hashed names.",
+    "Conclusion over iterations 1 and 2 (3 cases, 13 assertions): the base model (claude-opus-5-5) already applies these techniques when the prompt names the target. The skill adds the trigger phrases, the measure-first contract and the scanner, at +6 % to +14 % tokens. Its measurable added value must be shown on tasks where the target is NOT named (a whole repo), which is the next iteration."
+  ]
+}

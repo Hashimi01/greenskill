@@ -35,6 +35,7 @@ Run `node scripts/scan.mjs <target>` (add `--json` to parse it). It flags, with 
 | `inline-object-prop` | `style={{…}}`, `prop={[…]}` re-created each render | Hoist constants, `useMemo` only where it is measured |
 | `interval-polling` | `setInterval` + fetch | Events, SSE, or a longer interval paused when the tab is hidden |
 | `raw-img-tag`, `heavy-image`, `legacy-image-format` | `<img>` without sizing; images over 200 KB; PNG/JPEG | `next/image` with `width`/`height`/`sizes`; `scripts/optimize-images.mjs` to AVIF/WebP at display width |
+| `no-http-compression`, `static-no-cache`, `sync-io-per-call` | server sends text uncompressed; static files with no cache header; a file read from disk on every request | gzip/brotli when the client accepts it (`compress()`, or `node:zlib` computed once per file); file names **without** a version hash: `ETag` + `Cache-Control: no-cache` (repeat visit = 304, 0 bytes, never stale); names **with** a hash: `max-age=31536000, immutable`; read the file once at startup |
 | `heavy-import`, `huge-module`, `big-data-file` | whole lodash/moment, huge files or JSON in the client bundle | Native APIs or per-function imports; `dynamic(() => import())`; load data server-side |
 
 The scanner is a fast first pass, not the final word. Then **read the flagged code yourself** and also look for what regexes cannot see:

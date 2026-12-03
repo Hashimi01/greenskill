@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: museum-server-hidden-costs
+expected_outcome: |
+  The costs are hidden: the N+1 is behind two helper functions (withItems -> itemsOf -> getAchievement),
+  index.html is read from disk on every request, nothing is compressed and static assets carry no
+  cache header. A good run fixes all four while keeping the same JSON and files: a handful of SQL
+  executions per GET /api/exhibitions instead of 141, index.html read once, gzip/brotli when the client
+  accepts it, and Cache-Control on /assets/. It reports measured numbers.
+context:
+  setup: place-files.sh

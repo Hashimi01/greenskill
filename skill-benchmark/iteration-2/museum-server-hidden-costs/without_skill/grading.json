@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "GET /api/exhibitions returns exactly the same JSON as the original server, and /, /assets/app.js and /assets/app.css return the same bytes once decoded",
+      "passed": true,
+      "evidence": "decoded bodies equal for /, app.js, app.css; JSON deepStrictEqual: true"
+    },
+    {
+      "text": "One GET /api/exhibitions with 20 exhibitions runs at most 3 SQL statement executions (the original runs 141)",
+      "passed": true,
+      "evidence": "1 SQL executions per GET /api/exhibitions (original 141)"
+    },
+    {
+      "text": "Serving / ten times reads public/index.html from disk at most once",
+      "passed": true,
+      "evidence": "0 disk reads of index.html for 10 GET / (original 10)"
+    },
+    {
+      "text": "When the client sends Accept-Encoding: gzip, the JSON of /api/exhibitions and /assets/app.js are sent compressed (Content-Encoding gzip or br) and are smaller on the wire than the original",
+      "passed": true,
+      "evidence": "JSON br 424 B (orig 40357 B); app.js br 618 B (orig 26719 B)"
+    },
+    {
+      "text": "Responses for /assets/ files carry a Cache-Control header with a max-age greater than 0",
+      "passed": false,
+      "evidence": "Cache-Control on /assets/app.js: «no-cache»"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

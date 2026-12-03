@@ -45,7 +45,10 @@ Source: https://www.nuitdelinfo.com/defis/01a21f23-42c9-7c60-89c8-11ec0c8b6ee4, 
   - Pass rate: 100 % with the skill and 100 % without. These two cases do not separate the two configurations.
   - The skill costs +51 s and +7.5k tokens per run.
   - The differences are qualitative (notes in benchmark.json). With the skill, the run rejected a false positive of its own scanner, and keyed the cache on the facts and the model so that it never serves a stale answer. Without the skill, the run recommended an outdated model id.
-  - Next iteration: harder cases, where the rules should make the difference, with 3 runs per configuration.
+  - **Iteration 2** ([benchmark.md](skill-benchmark/iteration-2/benchmark.md), [review.html](skill-benchmark/iteration-2/review.html)): a harder case, a server with an N+1 hidden behind 2 helpers, plus no compression and no cache.
+    - Both configurations scored 4/5 with the same measured results: 141 → 1 SQL execution, 10 → 0 disk reads, JSON 40 357 → 424 B.
+    - Both failed the same assertion (`max-age > 0`) for a sound reason: the asset names carry no version hash, so `ETag` + `no-cache` is the right choice. The assertion was too narrow and is kept as written. The lesson went into SKILL.md.
+  - **Conclusion:** on targets named in the prompt, the base model already applies these techniques. The added value of the skill (trigger phrases, the measure-first contract, the scanner on a whole repo) still has to be proven on tasks where the target is not named.
 - **writing-skills, TDD:** the false positive found on the museum (`console-in-prod` in a test file) was first written as a **failing test**, then fixed in the scanner: 8/8 pass.
 
 ## Gaps (what is not done)

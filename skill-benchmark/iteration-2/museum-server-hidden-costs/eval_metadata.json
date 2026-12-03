@@ -1,0 +1,11 @@
+{
+  "eval_name": "museum-server-hidden-costs",
+  "prompt": "réduis la consommation de notre serveur (server.mjs) : c'est le serveur du musée, il sert le site (public/) et l'API /api/exhibitions. Garde exactement les mêmes réponses (même JSON, mêmes fichiers) et garde les exports start, handler, listExhibitions et db.\n\nInput files: server.mjs, public/index.html, public/assets/app.js, public/assets/app.css",
+  "assertions": [
+    "GET /api/exhibitions returns exactly the same JSON as the original server, and /, /assets/app.js and /assets/app.css return the same bytes once decoded",
+    "One GET /api/exhibitions with 20 exhibitions runs at most 3 SQL statement executions (the original runs 141)",
+    "Serving / ten times reads public/index.html from disk at most once",
+    "When the client sends Accept-Encoding: gzip, the JSON of /api/exhibitions and /assets/app.js are sent compressed (Content-Encoding gzip or br) and are smaller on the wire than the original",
+    "Responses for /assets/ files carry a Cache-Control header with a max-age greater than 0"
+  ]
+}
