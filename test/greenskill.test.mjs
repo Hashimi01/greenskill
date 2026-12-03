@@ -49,6 +49,11 @@ test("console.log in a test file is not reported as production logging", () => {
   assert.deepEqual(scan("fixtures").filter((x) => x.file === "guide.test.ts"), []);
 });
 
+test("a query in a for…of header runs once: not N+1; a query in the loop body is", () => {
+  const f = scan("fixtures").filter((x) => x.file === "loop-header.ts" && x.rule === "n-plus-1-query");
+  assert.deepEqual(f.map((x) => x.line), [9]);
+});
+
 test("clear error on a wrong folder", () => {
   const r = spawnSync(process.execPath, [here("../skills/greenskill-analyser/scripts/scan.mjs"), "no-such-folder"], { encoding: "utf8" });
   assert.equal(r.status, 1);

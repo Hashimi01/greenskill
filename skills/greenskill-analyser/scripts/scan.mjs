@@ -43,14 +43,17 @@ const LOOP_HEAD = /\b(for\s*\(|while\s*\(|do\s*\{|\.(forEach|map|flatMap|filter|
 function loopRanges(src) {
   const ranges = [];
   for (const m of src.matchAll(LOOP_HEAD)) {
+    let start = m.index;
     if (/^(for|while)/.test(m[0])) {
       // match the header's parentheses; a body without braces ends at the end of its line
       let d = 0, k = src.indexOf("(", m.index);
       for (; k < src.length; k++) { if (src[k] === "(") d++; else if (src[k] === ")" && --d === 0) break; }
+      // for (x of <expr>) / for (x in <expr>): <expr> runs once, so the loop starts after the header
+      if (m[0].startsWith("for") && /^\(\s*(const|let|var)?\s*[\w$\[\]{},\s]+\s+(of|in)\s/.test(src.slice(src.indexOf("(", m.index), k))) start = k;
       const after = src.slice(k + 1).match(/^\s*/)[0].length + k + 1;
-      if (src[after] !== "{") { const end = src.indexOf("\n", after); ranges.push([m.index, end < 0 ? src.length : end]); continue; }
+      if (src[after] !== "{") { const end = src.indexOf("\n", after); ranges.push([start, end < 0 ? src.length : end]); continue; }
     }
-    let i = src.indexOf("{", m.index);
+    let i = src.indexOf("{", start);
     if (i < 0) continue;
     // for array callbacks without braces (x => fetch(x)), take the rest of the line
     const nl = src.indexOf("\n", m.index);
@@ -63,7 +66,7 @@ function loopRanges(src) {
       if (src[j] === "{") depth++;
       else if (src[j] === "}" && --depth === 0) break;
     }
-    ranges.push([m.index, j]);
+    ranges.push([start, j]);
   }
   return ranges;
 }
