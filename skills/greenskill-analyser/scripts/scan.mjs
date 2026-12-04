@@ -144,6 +144,9 @@ for (const f of files) {
     for (let j = m.index + m[0].length - 1; j < src.length; j++) {
       const c = src[j];
       if (quote) { if (c === "\\") j++; else if (c === quote) quote = null; continue; }
+      // comments are skipped: an apostrophe in «// point d'accès» must not open a string
+      if (c === "/" && src[j + 1] === "/") { const e = src.indexOf("\n", j); j = e < 0 ? src.length : e; continue; }
+      if (c === "/" && src[j + 1] === "*") { const e = src.indexOf("*/", j + 2); j = e < 0 ? src.length : e + 1; continue; }
       if (c === '"' || c === "'" || c === "`") quote = c;
       else if ("({[".includes(c)) depth++;
       else if (")}]".includes(c) && --depth === 0) break;

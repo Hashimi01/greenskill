@@ -26,7 +26,7 @@ test("scanner reports nothing on the fixed code", () => {
 });
 
 test("useEffect: [] after an options object is not a false positive; a missing array is caught", () => {
-  const f = scan("fixtures").filter((x) => x.rule === "effect-without-deps");
+  const f = scan("fixtures").filter((x) => x.rule === "effect-without-deps" && x.file !== "effect-comment.tsx");
   assert.deepEqual(f.map((x) => x.line), [10]);
 });
 
@@ -53,6 +53,11 @@ test("console.log in a test file is not reported as production logging", () => {
 test("a query in a for…of header runs once: not N+1; a query in the loop body is", () => {
   const f = scan("fixtures").filter((x) => x.file === "loop-header.ts" && x.rule === "n-plus-1-query");
   assert.deepEqual(f.map((x) => x.line), [9]);
+});
+
+test("useEffect: an apostrophe in a comment does not hide the dependency array", () => {
+  const f = scan("fixtures").filter((x) => x.file === "effect-comment.tsx" && x.rule === "effect-without-deps");
+  assert.deepEqual(f.map((x) => x.line), [11]);
 });
 
 test("clear error on a wrong folder", () => {
