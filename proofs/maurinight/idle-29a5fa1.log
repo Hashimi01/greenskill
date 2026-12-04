@@ -1,0 +1,7 @@
+building 29a5fa1 in D:\SIDATY\nuitdelinfo\maurinight\greenskill\.snap-d5ftHy\app …
+JS   23 files  1446.9 KB raw  418.6 KB gzip
+CSS  7 files  68.4 KB raw  17.3 KB gzip
+IMG  39 files  2028.5 KB in public/
+/reservations  29 req  302.7 KB  load 294 ms  LCP 220 ms  DOM 279
+idle /reservations for 120 s: 16 requests, 7.5 KB {"/api/site":{"requests":16,"bytes":7728}}
+wrote proofs/maurinight/idle-29a5fa1.json

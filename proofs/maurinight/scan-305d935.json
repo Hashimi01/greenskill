@@ -1,0 +1,790 @@
+{
+  "root": "C:/Users/cpmpm/AppData/Local/Temp/tmp.4ZgDI7W7R7",
+  "files": 223,
+  "findings": [
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/assistant/captures/assistant-hors-ligne-1440.png",
+      "line": 0,
+      "snippet": "317 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/assistant/captures/assistant-hors-ligne-390.png",
+      "line": 0,
+      "snippet": "277 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/0-accueil-1440.png",
+      "line": 0,
+      "snippet": "424 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/0-accueil-768.png",
+      "line": 0,
+      "snippet": "240 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/0-accueil-reponse-1440.png",
+      "line": 0,
+      "snippet": "428 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/0-accueil-reponse-768.png",
+      "line": 0,
+      "snippet": "225 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/d-salle1-1440.png",
+      "line": 0,
+      "snippet": "1054 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/d-salle1-390.png",
+      "line": 0,
+      "snippet": "340 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/d-salle1-768.png",
+      "line": 0,
+      "snippet": "694 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/g-coulisses-1440.png",
+      "line": 0,
+      "snippet": "975 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/g-coulisses-390.png",
+      "line": 0,
+      "snippet": "200 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/chemin/g-coulisses-768.png",
+      "line": 0,
+      "snippet": "489 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/copilote-1440.png",
+      "line": 0,
+      "snippet": "702 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/copilote-390.png",
+      "line": 0,
+      "snippet": "288 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/home-1440.png",
+      "line": 0,
+      "snippet": "415 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/oeuvre-crispr-1440.png",
+      "line": 0,
+      "snippet": "428 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/redirect-1440.png",
+      "line": 0,
+      "snippet": "428 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-accueil-1440.png",
+      "line": 0,
+      "snippet": "736 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-accueil-390.png",
+      "line": 0,
+      "snippet": "210 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-coulisses-1440.png",
+      "line": 0,
+      "snippet": "955 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-coulisses-390.png",
+      "line": 0,
+      "snippet": "203 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-sante-1440.png",
+      "line": 0,
+      "snippet": "1003 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-sante-390.png",
+      "line": 0,
+      "snippet": "324 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/captures/pages/salle-sante-oeuvre-1440.png",
+      "line": 0,
+      "snippet": "819 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/copilote/preuves/accueil-1440.png",
+      "line": 0,
+      "snippet": "424 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/copilote/preuves/accueil-768.png",
+      "line": 0,
+      "snippet": "240 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/copilote/preuves/accueil-piege-1440.png",
+      "line": 0,
+      "snippet": "428 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/copilote/preuves/accueil-piege-768.png",
+      "line": 0,
+      "snippet": "231 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/copilote/preuves/copilote-1440.png",
+      "line": 0,
+      "snippet": "856 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/copilote/preuves/copilote-390.png",
+      "line": 0,
+      "snippet": "499 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/d_.png",
+      "line": 0,
+      "snippet": "1090 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/d_visite_crispr.png",
+      "line": 0,
+      "snippet": "859 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/m_.png",
+      "line": 0,
+      "snippet": "294 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "heavy-image",
+      "severity": "high",
+      "file": "docs/m_visite_crispr.png",
+      "line": 0,
+      "snippet": "288 KB",
+      "why": "Image over 200 KB: convert to AVIF/WebP, resize to its display width, lazy-load."
+    },
+    {
+      "rule": "network-in-loop",
+      "severity": "high",
+      "file": "public/sw.js",
+      "line": 22,
+      "snippet": "const text = await (await fetch(css, { cache: 'reload' })).text();",
+      "why": "One network round-trip per iteration: batch into one request, or Promise.all with a limit, or cache."
+    },
+    {
+      "rule": "network-in-loop",
+      "severity": "high",
+      "file": "scripts/assistant-measure.mjs",
+      "line": 72,
+      "snippet": "if ((await fetch(BASE)).ok) return p;",
+      "why": "One network round-trip per iteration: batch into one request, or Promise.all with a limit, or cache."
+    },
+    {
+      "rule": "network-in-loop",
+      "severity": "high",
+      "file": "scripts/sw-template.js",
+      "line": 22,
+      "snippet": "const text = await (await fetch(css, { cache: 'reload' })).text();",
+      "why": "One network round-trip per iteration: batch into one request, or Promise.all with a limit, or cache."
+    },
+    {
+      "rule": "big-data-file",
+      "severity": "medium",
+      "file": "public/kb/index.json",
+      "line": 0,
+      "snippet": "113 KB",
+      "why": "Large data file: if a client component imports it, it ships in the bundle. Load it server-side or paginate."
+    },
+    {
+      "rule": "await-in-sequence",
+      "severity": "medium",
+      "file": "public/sw.js",
+      "line": 39,
+      "snippet": "for (const u of list) {",
+      "why": "Independent awaits run one after another: Promise.all (with a concurrency limit) cuts wall time."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "scripts/build-kb.ts",
+      "line": 114,
+      "snippet": "const targets = [...new Set(tokenize(frTerms))];",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "scripts/build-kb.ts",
+      "line": 116,
+      "snippet": "if (frenchToFrench) for (const key of targets) out[key] = [...new Set([...(out[key] ?? []), ...targets.filter((x) => x !== key)])].sort();",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "scripts/build-kb.ts",
+      "line": 119,
+      "snippet": "out[key] = [...new Set([...(out[key] ?? []), ...targets])].sort();",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "await-in-sequence",
+      "severity": "medium",
+      "file": "scripts/sw-template.js",
+      "line": 39,
+      "snippet": "for (const u of list) {",
+      "why": "Independent awaits run one after another: Promise.all (with a concurrency limit) cuts wall time."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/app/(site)/assistant/Assistant.tsx",
+      "line": 140,
+      "snippet": "window.setTimeout(() => setTurns((ts) => ts.map((x) => (x.id === id ? { ...x, net: bytesSince(t0) } : x))), 1000);",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/app/(site)/mcp/Concierge.tsx",
+      "line": 116,
+      "snippet": "setMsgs((xs) => xs.map((m, i) => (i === xs.length - 1 && m.kind === 'tool' ? { ...m, ...p } : m)));",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 101,
+      "snippet": "const slotDecisions = decisions.filter((d) => d.slotId === slot.id).slice().reverse();",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 307,
+      "snippet": "{d.status === 'corrige' ? <CircleCheck {...ico} /> : <Clock {...ico} />} {d.status === 'corrige' ? 'Corrigé' : 'À vérifier'}",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/assistant/engine.ts",
+      "line": 146,
+      "snippet": "const toks = [...tokenize(doc.title.fr), ...tokenize(doc.title.fr), ...tokenize(doc.text), ...tokenize(doc.extra)];",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/server/domain/museum.ts",
+      "line": 15,
+      "snippet": "export const exhibits: Exhibit[] = legacyExhibits.map((e) => (VISITOR_NOTES[e.id] ? { ...e, visitorNote: VISITOR_NOTES[e.id] } : e));",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "sync-io-per-call",
+      "severity": "medium",
+      "file": "src/server/store/file.ts",
+      "line": 18,
+      "snippet": "this.data = { ...emptyData(), ...(JSON.parse(readFileSync(this.path, 'utf8')) as MemoryData) };",
+      "why": "File read from disk on every call (for a server: every request). If it does not change at runtime, read it once at startup."
+    },
+    {
+      "rule": "copy-in-loop",
+      "severity": "medium",
+      "file": "src/server/store/supabase.ts",
+      "line": 36,
+      "snippet": "audit: r.audit.map((a) => ({ ...a, id: Number(a.id) })),",
+      "why": "Copying the whole array/object at each step is O(n²) memory: push/mutate a local, or build once."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/assistant/captures/assistant-1440.png",
+      "line": 0,
+      "snippet": "127 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/assistant/captures/assistant-390.png",
+      "line": 0,
+      "snippet": "69 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/chemin/0-accueil-390.png",
+      "line": 0,
+      "snippet": "135 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/chemin/0-accueil-reponse-390.png",
+      "line": 0,
+      "snippet": "128 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/chemin/i-fin-1440.png",
+      "line": 0,
+      "snippet": "80 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/defis-1440.png",
+      "line": 0,
+      "snippet": "82 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/defis-390.png",
+      "line": 0,
+      "snippet": "62 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/home-390.png",
+      "line": 0,
+      "snippet": "135 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/home-reponse-390.png",
+      "line": 0,
+      "snippet": "131 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/oeuvre-crispr-390.png",
+      "line": 0,
+      "snippet": "129 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/oeuvre-crispr-reponse-390.png",
+      "line": 0,
+      "snippet": "68 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/oeuvre-gs-1440.png",
+      "line": 0,
+      "snippet": "104 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/oeuvre-gs-390.png",
+      "line": 0,
+      "snippet": "66 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/redirect-390.png",
+      "line": 0,
+      "snippet": "129 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/captures/pages/salle-sante-oeuvre-390.png",
+      "line": 0,
+      "snippet": "180 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/copilote/preuves/accueil-390.png",
+      "line": 0,
+      "snippet": "135 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "legacy-image-format",
+      "severity": "low",
+      "file": "docs/copilote/preuves/accueil-piege-390.png",
+      "line": 0,
+      "snippet": "118 KB .png",
+      "why": "Legacy format: AVIF/WebP is usually 30-60 % lighter."
+    },
+    {
+      "rule": "huge-module",
+      "severity": "low",
+      "file": "public/chemin.js",
+      "line": 0,
+      "snippet": "98 KB source",
+      "why": "Very large module: split it, lazy-load with dynamic import() where it is not needed at first paint."
+    },
+    {
+      "rule": "console-in-prod",
+      "severity": "low",
+      "file": "scripts/assistant-measure.mjs",
+      "line": 258,
+      "snippet": "console.log(toMarkdown(out).split('\\n## Tableau')[0]);",
+      "why": "Debug logging costs CPU and I/O in production: remove or guard."
+    },
+    {
+      "rule": "console-in-prod",
+      "severity": "low",
+      "file": "scripts/build-kb.ts",
+      "line": 134,
+      "snippet": "console.log(",
+      "why": "Debug logging costs CPU and I/O in production: remove or guard."
+    },
+    {
+      "rule": "console-in-prod",
+      "severity": "low",
+      "file": "scripts/build-kb.ts",
+      "line": 144,
+      "snippet": "console.log(`SW ${swVersion} → public/sw.js`);",
+      "why": "Debug logging costs CPU and I/O in production: remove or guard."
+    },
+    {
+      "rule": "console-in-prod",
+      "severity": "low",
+      "file": "scripts/sync-chemin.mjs",
+      "line": 55,
+      "snippet": "console.log(`chemin synced from ${proto}: 2 css, 1 js, ${n} images`);",
+      "why": "Debug logging costs CPU and I/O in production: remove or guard."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/app/(site)/assistant/Assistant.tsx",
+      "line": 1,
+      "snippet": "\"use client\";",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/app/(site)/mcp/Concierge.tsx",
+      "line": 1,
+      "snippet": "'use client';",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 1,
+      "snippet": "'use client';",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 91,
+      "snippet": "<div className={s.wrap} style={{ paddingTop: 112 }}>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 150,
+      "snippet": "<p style={{ margin: 0 }}><TrustBadge v={v} /></p>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 168,
+      "snippet": "<p style={{ margin: 0 }}>Règle de calcul utilisée par la billetterie :</p>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 171,
+      "snippet": "<span style={{ paddingInlineStart: '7.2em' }}>= {slot.capacity}</span> − {report.before.reserved} = <strong>{report.before.free}</strong>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 173,
+      "snippet": "<p style={{ margin: 0 }}>Données sources : les {v.reservations.length} lignes de réservation enregistrées pour ce créneau. Les lignes signal",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 218,
+      "snippet": "<p style={{ margin: 0 }}>Le contrôle relit chaque ligne, cherche les doublons (même référence, ou même visiteur au même instant), les valeur",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 247,
+      "snippet": "<p style={{ margin: '0 0 6px', fontWeight: 600 }}>Trace : d’où vient l’écart</p>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 258,
+      "snippet": "<div>{sentences.map((t, i) => <p key={i} style={{ margin: i === sentences.length - 1 ? 0 : '0 0 8px' }}>{t}</p>)}</div>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 287,
+      "snippet": "<p style={{ margin: 0 }}>Rien à décider : aucune anomalie n’a été trouvée pour ce créneau. Pour voir le contrôle en action, ouvrez le <Link ",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 296,
+      "snippet": "<p style={{ margin: 0 }}>Aucune décision pour l’instant.</p>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 311,
+      "snippet": "{current ? <span style={{ color: 'var(--ui-accent)', fontWeight: 700 }}>· décision en vigueur</span> : <span>· remplacée</span>}",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 313,
+      "snippet": "<p style={{ margin: 0 }}>Motif : <q>{d.reason}</q></p>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/[slotId]/verifier/Verifier.tsx",
+      "line": 314,
+      "snippet": "<p className={s.muted} style={{ fontSize: 14 }}>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/Reservations.tsx",
+      "line": 1,
+      "snippet": "'use client';",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/Reservations.tsx",
+      "line": 69,
+      "snippet": "<div className={s.meter} aria-hidden=\"true\"><span style={{ width: `${pct}%` }} /></div>",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/app/(site)/reservations/Reservations.tsx",
+      "line": 129,
+      "snippet": "<p style={{ margin: 0 }}>Le créneau « {tourById(demo.slot.tourId)!.title}, {demo.slot.label} » affiche {demo.displayedFree} places libres. E",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/components/guide/Guide.tsx",
+      "line": 1,
+      "snippet": "\"use client\";",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/components/LazyGuide.tsx",
+      "line": 1,
+      "snippet": "\"use client\";",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/components/shared/AnimatedNumber.tsx",
+      "line": 1,
+      "snippet": "'use client';",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/components/SiteHeader.tsx",
+      "line": 1,
+      "snippet": "\"use client\";",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "use-client-heavy",
+      "severity": "low",
+      "file": "src/components/TourNav.tsx",
+      "line": 1,
+      "snippet": "\"use client\";",
+      "why": "Client component: everything it imports ships to the browser. Keep 'use client' on small leaves only."
+    },
+    {
+      "rule": "inline-object-prop",
+      "severity": "low",
+      "file": "src/components/TourNav.tsx",
+      "line": 59,
+      "snippet": "<div className=\"tour-bar-fill\" style={{ transform: `scaleX(${position / total})` }} />",
+      "why": "New object/array literal on every render breaks memo and re-renders children: hoist constants."
+    }
+  ]
+}

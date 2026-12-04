@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-04T01:13:12.618Z",
+  "app": "D:\\SIDATY\\nuitdelinfo\\maurinight\\greenskill\\.snap-jxlGqM\\app",
+  "bundle": {
+    "js": {
+      "files": 23,
+      "raw": 1481313,
+      "gzip": 428457
+    },
+    "css": {
+      "files": 7,
+      "raw": 70121,
+      "gzip": 17669
+    },
+    "publicImages": {
+      "files": 34,
+      "raw": 2014291
+    }
+  },
+  "web": {
+    "/": {
+      "requests": 16,
+      "bytes": 271596,
+      "loadMs": 279,
+      "lcp": 460,
+      "dcl": 144,
+      "load": 273,
+      "domNodes": 209
+    },
+    "/salles/sante": {
+      "requests": 22,
+      "bytes": 561057,
+      "loadMs": 249,
+      "lcp": 448,
+      "dcl": 132,
+      "load": 243,
+      "domNodes": 197
+    },
+    "/reservations": {
+      "requests": 29,
+      "bytes": 309783,
+      "loadMs": 360,
+      "lcp": 272,
+      "dcl": 80,
+      "load": 356,
+      "domNodes": 278
+    },
+    "/reservations/S-2030-SAM-14/verifier": {
+      "requests": 22,
+      "bytes": 293318,
+      "loadMs": 420,
+      "lcp": 288,
+      "dcl": 88,
+      "load": 414,
+      "domNodes": 344
+    },
+    "/assistant": {
+      "requests": 19,
+      "bytes": 302472,
+      "loadMs": 282,
+      "lcp": 184,
+      "dcl": 80,
+      "load": 277,
+      "domNodes": 155
+    },
+    "/mcp": {
+      "requests": 22,
+      "bytes": 280093,
+      "loadMs": 324,
+      "lcp": 236,
+      "dcl": 73,
+      "load": 319,
+      "domNodes": 330
+    }
+  },
+  "idle": {
+    "path": "/reservations",
+    "seconds": 60,
+    "requests": 20,
+    "bytes": 9660,
+    "byUrl": {
+      "/api/site": {
+        "requests": 20,
+        "bytes": 9660
+      }
+    }
+  }
+}

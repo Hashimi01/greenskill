@@ -162,6 +162,38 @@ Production build of a `git archive` snapshot, `next start`, headless Chromium at
 
 The whole bundle: 15 JS files at 190.4 KB gzip, 3 CSS files at 6.1 KB gzip, 1 image (11.6 KB). Every page is under 250 KB and paints in under 0.3 s, measured locally, so the network is not counted. Nothing here is worth a change: the cost of the museum is the AI guide above, not the pages. Re-run: `node proofs/maurinight/bench-pages.mjs ../app f77ff32` (under the heavy-job lock). The snapshot sets `turbopack.root` so it can use the app's `node_modules`; this changes file resolution only.
 
+### After the merge (`305d935`: museum + Data Detective + offline assistant + MCP)
+The three ports from vallomar (Réserver/Data Detective, the offline assistant, «Pour les IA») joined the museum. Same method: production build of a snapshot, headless Chromium at 390 px, cold cache ([proofs/maurinight/pages-305d935.json](proofs/maurinight/pages-305d935.json)).
+
+| Page | Requests | Transferred | LCP |
+|---|---|---|---|
+| `/` | 16 | 265.2 KB | 460 ms |
+| `/salles/sante` | 22 | 547.9 KB | 448 ms |
+| `/reservations` | 29 | 302.5 KB | 272 ms |
+| `/reservations/S-2030-SAM-14/verifier` | 22 | 286.4 KB | 288 ms |
+| `/assistant` | 19 | 295.4 KB | 184 ms |
+| `/mcp` | 22 | 273.5 KB | 236 ms |
+
+Bundle: 23 JS files at 418.4 KB gzip (190.4 KB before the ports), 7 CSS files at 17.3 KB gzip. `/salles/sante` is a new design since `f77ff32` (one page per room, with its images), so its two figures are not compared here.
+
+**One real cost found and fixed: a page left open keeps asking the server.** The Réserver page shares its places live with the AIs, so it asked `/api/site` every 3 s, even when nothing changed. A visitor who leaves the tab open costs 20 requests a minute. Fix in `src/lib/store.ts` (`29a5fa1`): 3 s for 30 s after the page opens, after a change from the server or after the visitor's own action, then 15 s while nothing changes. The Concierge page keeps its 1.2 s live mode.
+
+| `/reservations` open and idle for 120 s | `305d935` | `29a5fa1` | Saved |
+|---|---|---|---|
+| Requests to `/api/site` | 40 | 16 | **60 %** |
+| Bytes received | 18.9 KB | 7.5 KB | **60 %** |
+| After the first 30 s | 20 per minute | 4 per minute | **80 %** |
+| Page load (requests / bytes) | 29 / 302.5 KB | 29 / 302.7 KB | same |
+
+The cost: when the page has been idle for over 30 s, a booking made by an AI appears within 15 s instead of 3 s. Re-run: `node proofs/maurinight/bench-pages.mjs ../app <rev> <out.json> "/reservations" "/reservations:120"` (logs in `proofs/maurinight/idle-*.log`).
+
+Scanner on `305d935`: 98 findings. None of the others is a runtime cost:
+- 34 «heavy images» are captures in `docs/`, never served;
+- `public/sw.js` fetches a few CSS files once, at install;
+- the rest is build scripts and the local-dev file store.
+
+It also found a false positive of the scanner itself (an apostrophe in a comment, `// point d'accès`, hid a `useEffect` dependency array): fixed in GreenSkill with a test (`f45c6bb`).
+
 ### Scanner on the museum
 9 findings: 4 high, 5 low. None of them is a runtime cost:
 

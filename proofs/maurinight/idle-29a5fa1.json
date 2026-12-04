@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04T01:22:40.256Z",
+  "app": "D:\\SIDATY\\nuitdelinfo\\maurinight\\greenskill\\.snap-d5ftHy\\app",
+  "bundle": {
+    "js": {
+      "files": 23,
+      "raw": 1481654,
+      "gzip": 428657
+    },
+    "css": {
+      "files": 7,
+      "raw": 70080,
+      "gzip": 17668
+    },
+    "publicImages": {
+      "files": 39,
+      "raw": 2077203
+    }
+  },
+  "web": {
+    "/reservations": {
+      "requests": 29,
+      "bytes": 309949,
+      "loadMs": 299,
+      "lcp": 220,
+      "dcl": 78,
+      "load": 294,
+      "domNodes": 279
+    }
+  },
+  "idle": {
+    "path": "/reservations",
+    "seconds": 120,
+    "requests": 16,
+    "bytes": 7728,
+    "byUrl": {
+      "/api/site": {
+        "requests": 16,
+        "bytes": 7728
+      }
+    }
+  }
+}

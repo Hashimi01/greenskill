@@ -1,0 +1,12 @@
+building 305d935 in D:\SIDATY\nuitdelinfo\maurinight\greenskill\.snap-jxlGqM\app …
+JS   23 files  1446.6 KB raw  418.4 KB gzip
+CSS  7 files  68.5 KB raw  17.3 KB gzip
+IMG  34 files  1967.1 KB in public/
+/  16 req  265.2 KB  load 273 ms  LCP 460 ms  DOM 209
+/salles/sante  22 req  547.9 KB  load 243 ms  LCP 448 ms  DOM 197
+/reservations  29 req  302.5 KB  load 356 ms  LCP 272 ms  DOM 278
+/reservations/S-2030-SAM-14/verifier  22 req  286.4 KB  load 414 ms  LCP 288 ms  DOM 344
+/assistant  19 req  295.4 KB  load 277 ms  LCP 184 ms  DOM 155
+/mcp  22 req  273.5 KB  load 319 ms  LCP 236 ms  DOM 330
+idle /reservations for 60 s: 20 requests, 9.4 KB {"/api/site":{"requests":20,"bytes":9660}}
+wrote proofs/maurinight/pages-305d935.json
